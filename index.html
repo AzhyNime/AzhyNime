@@ -6,12 +6,12 @@
   <title>AzhyNime — Bahas Anime Singkat &amp; Santai Bareng Via-nee</title>
   <meta
     name="description"
-    content="Landing page resmi AzhyNime (@AzhyNime). Channel video pendek yang ngebahas anime secara singkat dan santai, kadang serius dikit, bareng maskot Via-nee di YT, IG, FB, TT, dan SV."
+    content="Landing page resmi AzhyNime (@AzhyNime). Channel video pendek yang ngebahas anime secara singkat dan santai, kadang serius dikit, bareng maskot Via-nee di YT, IG, FB, TT, dan SnackVideo."
   />
   <meta property="og:title" content="AzhyNime — Bahas Anime Singkat &amp; Santai" />
   <meta
     property="og:description"
-    content="Hyyy, ngumpul sini yook! Kenalan sama Via-nee dan tonton Shorts anime dari AzhyNime di YT, IG, FB, TT, dan SV."
+    content="Hyyy, ngumpul sini yook! Kenalan sama Via-nee dan tonton Shorts anime dari AzhyNime di YT, IG, FB, TT, dan SnackVideo."
   />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="./asset/via-nee-banner-langit.webp" />
@@ -123,7 +123,7 @@
 
     <div class="drawer-footer">
       <p class="drawer-note" data-i18n="drawerNote">
-        Hadir di YouTube, Instagram, Facebook, TikTok, dan SV.
+        Hadir di YouTube, Instagram, Facebook, TikTok, dan SnackVideo.
       </p>
       <a
         href="https://www.youtube.com/@AzhyNime"
@@ -375,7 +375,7 @@
             <path d="M6 12Q30 2 54 12T102 12T150 12T198 12T254 12" fill="none" stroke="#D63A48" stroke-width="6.5" stroke-linecap="round"/>
           </svg>
           <p class="section-lead" data-i18n="mascotLead">
-            Kenali karakter maskot resmi AzhyNime dari berbagai sisi, plus detail tersembunyi di dalam logo kami.
+            Yuk, kenalan lebih jauh sama Via-nee, maskot AzhyNime, sekaligus cari tahu cerita dan detail menarik di balik logo AzhyNime!
           </p>
         </div>
 
@@ -386,20 +386,9 @@
               <button
                 type="button"
                 class="view-tab is-active"
-                id="view-tab-all"
-                role="tab"
-                aria-selected="true"
-                data-view="all"
-                data-i18n="viewAll"
-              >
-                3 Sisi
-              </button>
-              <button
-                type="button"
-                class="view-tab"
                 id="view-tab-front"
                 role="tab"
-                aria-selected="false"
+                aria-selected="true"
                 data-view="front"
                 data-i18n="viewFront"
               >
@@ -432,14 +421,21 @@
             <div class="mascot-canvas" id="mascot-canvas">
               <img
                 id="mascot-stage-img"
-                src="./asset/via-nee-turnaround-3-sisi.webp"
-                alt="Character sheet Via-nee tampak depan, samping, dan belakang"
-                class="mascot-stage-img is-sheet"
+                src="./asset/via-nee-tampak-depan.webp"
+                alt="Via-nee tampak depan full body"
+                class="mascot-stage-img"
               />
             </div>
 
+            <div class="detail-zoom" id="detail-zoom" role="group" aria-label="Zoom detail Via-nee">
+              <button type="button" class="view-tab is-active" data-zoom="full" aria-pressed="true" data-i18n="zoomFull">Utuh</button>
+              <button type="button" class="view-tab" data-zoom="face" aria-pressed="false" data-i18n="zoomFace">Wajah &amp; Mata</button>
+              <button type="button" class="view-tab" data-zoom="ribbon" aria-pressed="false" data-i18n="zoomRibbon">Pita Merah</button>
+              <button type="button" class="view-tab" data-zoom="belt" aria-pressed="false" data-i18n="zoomBelt">Sabuk &amp; Rok</button>
+              <button type="button" class="view-tab" data-zoom="shoes" aria-pressed="false" data-i18n="zoomShoes">Sepatu</button>
+            </div>
+
             <div class="mascot-canvas-caption">
-              <strong id="mascot-view-label" data-i18n="viewAllCaption">Tampak Depan · Samping · Belakang</strong>
               <span class="caption-tag">Character Sheet</span>
             </div>
           </div>
@@ -451,16 +447,12 @@
                 <span class="profile-badge" data-i18n="profileBadge">Maskot Resmi</span>
                 <h3 class="profile-name">Via-nee</h3>
                 <p class="profile-desc" data-i18n="profileDesc">
-                  Pemandu santai AzhyNime yang kadang usil dengan ekspresi smug, tapi paling jago
-                  ngajak ngobrol soal anime favoritmu.
+                  Via-nee merupakan maskot sekaligus wajah publik AzhyNime. Dengan kepribadian yang ceria, ekspresif, dan sedikit usil, ia hadir di setiap video AzhyNime untuk menemani kalian.
                 </p>
               </div>
 
+              <h4 class="trait-heading" data-i18n="traitHeading">Ciri-ciri Via-nee</h4>
               <dl class="trait-list">
-                <div class="trait-item">
-                  <dt data-i18n="traitRoleLabel">Peran</dt>
-                  <dd data-i18n="traitRoleVal">Maskot &amp; Wajah AzhyNime</dd>
-                </div>
                 <div class="trait-item">
                   <dt data-i18n="traitHairLabel">Rambut</dt>
                   <dd data-i18n="traitHairVal">Ponytail tinggi hitam charcoal</dd>
@@ -475,15 +467,6 @@
                 </div>
               </dl>
 
-              <!-- Brand Color Swatches derived from Via-nee & Logo -->
-              <div class="swatch-row" aria-label="Palet warna AzhyNime">
-                <span class="swatch-label" data-i18n="paletteLabel">Palet Kami:</span>
-                <span class="swatch" style="--c:#2B8FFF" title="Sky Blue #2B8FFF"></span>
-                <span class="swatch" style="--c:#DFF0FF" title="Soft Sky #DFF0FF"></span>
-                <span class="swatch" style="--c:#23262E" title="Charcoal #23262E"></span>
-                <span class="swatch" style="--c:#D63A48" title="Crimson Ribbon #D63A48"></span>
-                <span class="swatch swatch-light" style="--c:#FFFFFF" title="Paper White #FFFFFF"></span>
-              </div>
             </div>
 
             <!-- Interactive Logo Card showcasing the adorable mini Via-nee sliding on AN monogram -->
@@ -498,7 +481,6 @@
               </div>
               <div class="logo-story-copy">
                 <span class="easter-tag" data-i18n="easterTag">Detail Rahasia Logo</span>
-                <h3 data-i18n="logoStoryTitle">Perosotan Monogram AN</h3>
                 <p id="logo-story-text" data-i18n="logoStoryText">
                   Coba perhatikan garis tengah logo AzhyNime: ada Via-nee versi mini yang lagi
                   meluncur main perosotan!
@@ -509,7 +491,7 @@
                   id="logo-zoom-btn"
                   aria-pressed="false"
                 >
-                  <span id="logo-zoom-label" data-i18n="zoomInBtn">Perbesar Mini Via-nee</span>
+                  <span id="logo-zoom-label" data-i18n="zoomInBtn">Perbesar Logo</span>
                   <span aria-hidden="true">🔍</span>
                 </button>
               </div>
@@ -582,7 +564,7 @@
             <path d="M6 12Q30 2 54 12T102 12T150 12T198 12T254 12" fill="none" stroke="#55ADFF" stroke-width="7" stroke-linecap="round"/>
           </svg>
           <p class="section-lead" data-i18n="socialLead">
-            AzhyNime hadir di lima platform video pendek. Pilih tempat nongkrong favoritmu dan jangan lupa follow!
+            AzhyNime hadir di lima platform video pendek. Pilih tempat nongkrong favoritmu dan jangan lupa follow cuy!
           </p>
         </div>
 
@@ -605,7 +587,6 @@
               <span class="plat-abbr">YT</span>
               <h3>YouTube</h3>
               <p class="plat-handle">@AzhyNime</p>
-              <span class="plat-meta" data-i18n="ytMeta">145 subscriber · 46 video</span>
             </div>
             <span class="plat-arrow" aria-hidden="true">↗</span>
           </a>
@@ -628,7 +609,6 @@
               <span class="plat-abbr">IG</span>
               <h3>Instagram</h3>
               <p class="plat-handle">@AzhyNime</p>
-              <span class="plat-meta" data-i18n="igMeta">Reels anime santai</span>
             </div>
             <span class="plat-arrow" aria-hidden="true">↗</span>
           </a>
@@ -649,7 +629,6 @@
               <span class="plat-abbr">FB</span>
               <h3>Facebook</h3>
               <p class="plat-handle">AzhyNime</p>
-              <span class="plat-meta" data-i18n="fbMeta">Reels &amp; obrolan komunitas</span>
             </div>
             <span class="plat-arrow" aria-hidden="true">↗</span>
           </a>
@@ -670,7 +649,6 @@
               <span class="plat-abbr">TT</span>
               <h3>TikTok</h3>
               <p class="plat-handle">@AzhyNime</p>
-              <span class="plat-meta" data-i18n="ttMeta">Klip pendek tiap bahasan</span>
             </div>
             <span class="plat-arrow" aria-hidden="true">↗</span>
           </a>
@@ -689,9 +667,8 @@
             </div>
             <div class="plat-body">
               <span class="plat-abbr">SV</span>
-              <h3>SV</h3>
+              <h3>SnackVideo</h3>
               <p class="plat-handle">@AzhyNime</p>
-              <span class="plat-meta" data-i18n="svMeta">Video pendek harian</span>
             </div>
             <span class="plat-arrow" aria-hidden="true">↗</span>
           </a>

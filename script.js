@@ -91,12 +91,6 @@ const KEY_VISUALS = [
 ];
 
 const MASCOT_VIEWS = {
-  all: {
-    src: "./asset/via-nee-turnaround-3-sisi.webp",
-    alt: "Character sheet Via-nee tampak depan, samping, dan belakang",
-    captionId: "Tampak Depan · Samping · Belakang",
-    captionEn: "Front · Side · Back View",
-  },
   front: {
     src: "./asset/via-nee-tampak-depan.webp",
     alt: "Via-nee tampak depan full body",
@@ -130,7 +124,7 @@ const I18N = {
     drawerMascot: "Maskot & Logo (Via-nee)",
     drawerShorts: "Konten Terbaru",
     drawerSocial: "Platform Sosmed",
-    drawerNote: "Hadir di YouTube, Instagram, Facebook, TikTok, dan SV.",
+    drawerNote: "Hadir di YouTube, Instagram, Facebook, TikTok, dan SnackVideo.",
     ctaYoutube: "Tonton di YouTube",
     heroMascotTag: "with Via-nee",
     heroCap: "Kadang Serius Dikit",
@@ -150,29 +144,31 @@ const I18N = {
     hl3: "Rutin tayang lintas 5 platform",
     mascotTitle: "Via-nee & Logo",
     mascotLead:
-      "Kenali karakter maskot resmi AzhyNime dari berbagai sisi, plus detail tersembunyi di dalam logo kami.",
+      "Yuk, kenalan lebih jauh sama Via-nee, maskot AzhyNime, sekaligus cari tahu cerita dan detail menarik di balik logo AzhyNime!",
     viewAll: "3 Sisi",
     viewFront: "Depan",
     viewSide: "Samping",
     viewBack: "Belakang",
     profileBadge: "Maskot Resmi",
     profileDesc:
-      "Pemandu santai AzhyNime yang kadang usil dengan ekspresi smug, tapi paling jago ngajak ngobrol soal anime favoritmu.",
-    traitRoleLabel: "Peran",
-    traitRoleVal: "Maskot & Wajah AzhyNime",
+      "Via-nee merupakan maskot sekaligus wajah publik AzhyNime. Dengan kepribadian yang ceria, ekspresif, dan sedikit usil, ia hadir di setiap video AzhyNime untuk menemani kalian.",
+    traitHeading: "Ciri-ciri Via-nee",
+    zoomFull: "Utuh",
+    zoomFace: "Wajah & Mata",
+    zoomRibbon: "Pita Merah",
+    zoomBelt: "Sabuk & Rok",
+    zoomShoes: "Sepatu",
     traitHairLabel: "Rambut",
     traitHairVal: "Ponytail tinggi hitam charcoal",
     traitEyesLabel: "Mata",
     traitEyesVal: "Merah crimson (aksen pita senada)",
     traitOutfitLabel: "Outfit",
     traitOutfitVal: "Kemeja putih, pita merah, cardigan gelap oversized",
-    paletteLabel: "Palet Kami:",
     easterTag: "Detail Rahasia Logo",
-    logoStoryTitle: "Perosotan Monogram AN",
     logoStoryText:
       "Coba perhatikan garis tengah logo AzhyNime: ada Via-nee versi mini yang lagi meluncur main perosotan!",
-    zoomInBtn: "Perbesar Mini Via-nee",
-    zoomOutBtn: "Kembali ke Logo Penuh",
+    zoomInBtn: "Perbesar Logo",
+    zoomOutBtn: "Perkecil Logo",
     shortsTitle: "Konten Terbaru",
     latestCountDefault: "Maks. 10 Terbaru",
     latestCountLabel: (n, max) => `${n} / ${max} Sampul Terbaru`,
@@ -180,12 +176,7 @@ const I18N = {
     ctaMoreShorts: "Lihat 46+ Shorts Lainnya di YouTube",
     socialTitle: "Ngumpul Bareng",
     socialLead:
-      "AzhyNime hadir di lima platform video pendek. Pilih tempat nongkrong favoritmu dan jangan lupa follow!",
-    ytMeta: "145 subscriber · 46 video",
-    igMeta: "Reels anime santai",
-    fbMeta: "Reels & obrolan komunitas",
-    ttMeta: "Klip pendek tiap bahasan",
-    svMeta: "Video pendek harian",
+      "AzhyNime hadir di lima platform video pendek. Pilih tempat nongkrong favoritmu dan jangan lupa follow cuy!",
     bannerEyebrow: "Hyyy, yuk gabung!",
     bannerTitle: "Punya Rekomendasi Anime buat Dibahas Via-nee?",
     bannerText:
@@ -206,7 +197,7 @@ const I18N = {
     drawerMascot: "Mascot & Logo (Via-nee)",
     drawerShorts: "Latest Covers",
     drawerSocial: "Social Platforms",
-    drawerNote: "Available on YouTube, Instagram, Facebook, TikTok, and SV.",
+    drawerNote: "Available on YouTube, Instagram, Facebook, TikTok, and SnackVideo.",
     ctaYoutube: "Watch on YouTube",
     heroMascotTag: "with Via-nee",
     heroTagline: "QUICK & CHILL ANIME TALKS!",
@@ -226,29 +217,31 @@ const I18N = {
     hl3: "Active across 5 short-video platforms",
     mascotTitle: "Via-nee & Logo",
     mascotLead:
-      "Meet AzhyNime's official mascot from every angle, plus a tiny secret hidden inside our logo.",
+      "Get to know Via-nee, AzhyNime's mascot, and discover the story and fun details behind the AzhyNime logo!",
     viewAll: "3 Views",
     viewFront: "Front",
     viewSide: "Side",
     viewBack: "Back",
     profileBadge: "Official Mascot",
     profileDesc:
-      "AzhyNime's laid-back host with a playful smug grin, always ready to chat about your favorite anime.",
-    traitRoleLabel: "Role",
-    traitRoleVal: "Mascot & Face of AzhyNime",
+      "Via-nee is the mascot and public face of AzhyNime. Cheerful, expressive, and a little mischievous, she appears in every AzhyNime video to keep you company.",
+    traitHeading: "Via-nee's Features",
+    zoomFull: "Full",
+    zoomFace: "Face & Eyes",
+    zoomRibbon: "Red Ribbon",
+    zoomBelt: "Belt & Skirt",
+    zoomShoes: "Shoes",
     traitHairLabel: "Hair",
     traitHairVal: "High charcoal-black ponytail",
     traitEyesLabel: "Eyes",
     traitEyesVal: "Crimson red (matches her ribbon)",
     traitOutfitLabel: "Outfit",
     traitOutfitVal: "White shirt, crimson ribbon, oversized dark cardigan",
-    paletteLabel: "Our Palette:",
     easterTag: "Hidden Logo Detail",
-    logoStoryTitle: "AN Monogram Slide",
     logoStoryText:
       "Look closely at the middle stroke of AzhyNime's logo: a tiny Via-nee is sliding down it like a playground slide!",
-    zoomInBtn: "Zoom Mini Via-nee",
-    zoomOutBtn: "Back to Full Logo",
+    zoomInBtn: "Zoom In Logo",
+    zoomOutBtn: "Zoom Out Logo",
     shortsTitle: "Latest Covers",
     latestCountDefault: "Top 10 Latest",
     latestCountLabel: (n, max) => `${n} / ${max} Latest Covers`,
@@ -257,11 +250,6 @@ const I18N = {
     socialTitle: "Hang Out With Us",
     socialLead:
       "AzhyNime posts across five short-video platforms. Pick your favorite spot and hit follow!",
-    ytMeta: "145 subscribers · 46 videos",
-    igMeta: "Chill anime Reels",
-    fbMeta: "Reels & community chat",
-    ttMeta: "Quick bite-sized clips",
-    svMeta: "Daily short videos",
     bannerEyebrow: "Heyy, join us!",
     bannerTitle: "Got an Anime Pick for Via-nee to Cover?",
     bannerText:
@@ -280,7 +268,7 @@ const I18N = {
  * ============================================================================ */
 let currentLang = "id";
 let currentKvIndex = 0;
-let currentMascotView = "all";
+let currentMascotView = "front";
 let currentCoverFiles = [];
 let logoZoomed = false;
 let toastTimer = null;
@@ -314,7 +302,7 @@ function applySiteConfig() {
     instagram: "Instagram",
     facebook: "Facebook",
     tiktok: "TikTok",
-    sv: "SV",
+    sv: "SnackVideo",
   };
 
   document.querySelectorAll("[data-platform-link]").forEach((anchor) => {
@@ -468,10 +456,45 @@ function initKeyVisualSwitcher() {
 }
 
 /* Mascot Turnaround Viewer */
+/* Gambar detail Via-nee (file terpisah, ganti nama di sini kalau beda) */
+const DETAIL_IMAGES = {
+  full: "./asset/via-nee-tampak-depan.webp",
+  face: "./asset/via-nee-detail-wajah.webp",
+  ribbon: "./asset/via-nee-detail-pita.webp",
+  belt: "./asset/via-nee-detail-sabuk.webp",
+  shoes: "./asset/via-nee-detail-sepatu.webp",
+};
+
+/* Efek zoom yang sama untuk logo dan detail Via-nee */
+function playZoom(img) {
+  img.classList.remove("zoom-pop");
+  void img.offsetWidth;
+  img.classList.add("zoom-pop");
+}
+
+function markDetail(key) {
+  document.querySelectorAll("#detail-zoom [data-zoom]").forEach((btn) => {
+    const active = btn.dataset.zoom === key;
+    btn.classList.toggle("is-active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function setDetailZoom(key) {
+  const img = document.getElementById("mascot-stage-img");
+  if (!img || !DETAIL_IMAGES[key]) return;
+  img.src = DETAIL_IMAGES[key];
+  markDetail(key);
+  playZoom(img);
+}
+
 function initMascotViewer() {
+  document.querySelectorAll("#detail-zoom [data-zoom]").forEach((btn) => {
+    btn.addEventListener("click", () => setDetailZoom(btn.dataset.zoom));
+  });
   const img = document.getElementById("mascot-stage-img");
   const label = document.getElementById("mascot-view-label");
-  const tabs = document.querySelectorAll(".view-tab");
+  const tabs = document.querySelectorAll(".view-tab[data-view]");
   if (!img || !tabs.length) return;
 
   tabs.forEach((tab) => {
@@ -480,6 +503,8 @@ function initMascotViewer() {
       const data = MASCOT_VIEWS[view];
       if (!data || view === currentMascotView) return;
       currentMascotView = view;
+      markDetail("full");
+      document.getElementById("detail-zoom").hidden = view !== "front";
 
       tabs.forEach((t) => {
         const active = t.dataset.view === view;
@@ -511,6 +536,7 @@ function initLogoZoom() {
     logoZoomed = !logoZoomed;
     btn.setAttribute("aria-pressed", String(logoZoomed));
     img.classList.toggle("is-zoomed", logoZoomed);
+    playZoom(img);
     img.src = logoZoomed
       ? "./asset/logo-detail-mini-vianee-perosotan.webp"
       : "./asset/logo-azhynime.webp";
