@@ -1123,18 +1123,18 @@ section[id] {
   background: var(--white);
   border: var(--stroke-sm);
   border-radius: var(--radius-lg);
-  padding: 1rem;
-  height: 440px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  position: relative;
   overflow: hidden;
 }
 
 .mascot-stage-img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   will-change: transform, opacity;
 }
 
@@ -1975,9 +1975,6 @@ section[id] {
     gap: 1rem;
   }
 
-  .mascot-canvas {
-    height: 360px;
-  }
 }
 
 @media (max-width: 640px) {
@@ -2147,4 +2144,98 @@ section[id] {
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+/* Logo transparan tampil di atas putih, sudut di luar lingkaran dipotong */
+img[src*="azhynime-logo"] {
+  background: var(--white);
+  border-radius: 50%;
+}
+
+/* ===== Layar loading ===== */
+html.is-loading,
+html.is-loading body {
+  overflow: hidden;
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: repeating-linear-gradient(-35deg, var(--sky-50) 0 22px, #d3e9ff 22px 44px);
+  transition: opacity 0.4s ease;
+}
+
+.loader.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader-card {
+  width: min(100%, 340px);
+  padding: 1.8rem 1.4rem;
+  text-align: center;
+  background: var(--white);
+  border: var(--stroke);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.loader-logo {
+  width: 104px;
+  height: 104px;
+  margin: 0 auto;
+  animation: loader-bob 1.2s ease-in-out infinite;
+}
+
+.loader-title {
+  margin: 0.7rem 0 0;
+  font-family: var(--font-display);
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.loader-cap {
+  display: inline-block;
+  margin: 0.2rem 0 1.1rem;
+  padding: 0.1rem 0.8rem;
+  font-family: var(--font-script);
+  font-weight: 700;
+  color: var(--white);
+  background: var(--crimson-500);
+  border: var(--stroke-sm);
+  border-radius: var(--radius-pill);
+  transform: rotate(-2deg);
+}
+
+.loader-track {
+  height: 18px;
+  overflow: hidden;
+  border: var(--stroke-sm);
+  border-radius: var(--radius-pill);
+}
+
+.loader-fill {
+  width: 0;
+  height: 100%;
+  background: var(--sky-500);
+  transition: width 0.25s ease;
+}
+
+.loader-text {
+  margin: 0.7rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+@keyframes loader-bob {
+  50% { transform: translateY(-8px) rotate(-4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-logo { animation: none; }
 }

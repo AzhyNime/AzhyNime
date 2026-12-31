@@ -28,6 +28,69 @@
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
+  <!-- ================= LAYAR LOADING ================= -->
+  <div class="loader" id="loader" role="status" aria-live="polite">
+    <div class="loader-card">
+      <img class="loader-logo" src="./asset/azhynime-logo.webp" alt="" />
+      <p class="loader-title">Azhy<span class="title-nime">Nime</span></p>
+      <p class="loader-cap">Tunggu bentar yaa~</p>
+      <div class="loader-track"><div class="loader-fill" id="loader-fill"></div></div>
+      <p class="loader-text">Via-nee lagi siap-siap… <strong id="loader-percent">0%</strong></p>
+    </div>
+  </div>
+  <noscript><style>.loader { display: none; }</style></noscript>
+  <script>
+    (function () {
+      /* Sampul konten (asset/konten) sengaja tidak ditunggu */
+      var files = [
+        "./asset/azhynime-logo.webp",
+        "./asset/via-nee-back-potrait.webp",
+        "./asset/via-nee-belt-detail.webp",
+        "./asset/via-nee-detail-in-logo-azhynime.webp",
+        "./asset/via-nee-face-detail.webp",
+        "./asset/via-nee-front-potrait.webp",
+        "./asset/via-nee-hero-image1.webp",
+        "./asset/via-nee-hero-image2.webp",
+        "./asset/via-nee-hero-image3.webp",
+        "./asset/via-nee-side-potrait.webp",
+        "./asset/via-nee-sky-banner.webp",
+        "./asset/via-nee-small1.webp",
+        "./asset/via-nee-small2.webp",
+        "./asset/via-nee-tie-detail.webp"
+];
+      var root = document.documentElement;
+      var loader = document.getElementById("loader");
+      var fill = document.getElementById("loader-fill");
+      var percent = document.getElementById("loader-percent");
+      var loaded = 0;
+      var finished = false;
+      root.classList.add("is-loading");
+
+      function finish() {
+        if (finished) return;
+        finished = true;
+        root.classList.remove("is-loading");
+        loader.classList.add("is-done");
+        setTimeout(function () { loader.remove(); }, 450);
+      }
+
+      function count() {
+        loaded += 1;
+        var value = Math.round((loaded / files.length) * 100);
+        fill.style.width = value + "%";
+        percent.textContent = value + "%";
+        if (loaded === files.length) setTimeout(finish, 250);
+      }
+
+      files.forEach(function (src) {
+        var img = new Image();
+        img.onload = img.onerror = count;
+        img.src = src;
+      });
+
+      setTimeout(finish, 15000); /* pengaman kalau koneksi lambat */
+    })();
+  </script>
   <!-- Subtle outer frame accent inspired by anime zine websites -->
   <div class="page-frame" aria-hidden="true"></div>
 
