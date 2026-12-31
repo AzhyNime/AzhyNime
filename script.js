@@ -57,7 +57,7 @@ const SITE_CONFIG = {
  * ============================================================================ */
 const KEY_VISUALS = [
   {
-    src: "./asset/via-nee-wink.webp",
+    src: "./asset/via-nee-hero-image1.webp",
     alt: "Via-nee, maskot AzhyNime, sedang tersenyum dan mengedipkan mata",
     sticker: "Mascot",
     labelId: "Wink Mode",
@@ -65,7 +65,7 @@ const KEY_VISUALS = [
     isLogo: false,
   },
   {
-    src: "./asset/via-nee-santai.webp",
+    src: "./asset/via-nee-hero-image2.webp",
     alt: "Via-nee dengan senyum santai dan latar bokeh biru langit",
     sticker: "Mascot",
     labelId: "Santai Mode",
@@ -73,7 +73,7 @@ const KEY_VISUALS = [
     isLogo: false,
   },
   {
-    src: "./asset/via-nee-banner-langit.webp",
+    src: "./asset/via-nee-hero-image3.webp",
     alt: "Banner langit biru AzhyNime dengan Via-nee ekspresi smug",
     sticker: "Mascot",
     labelId: "Banner Langit",
@@ -84,19 +84,19 @@ const KEY_VISUALS = [
 
 const MASCOT_VIEWS = {
   front: {
-    src: "./asset/via-nee-tampak-depan.webp",
+    src: "./asset/via-nee-front-potrait.webp",
     alt: "Via-nee tampak depan full body",
     captionId: "Tampak Depan — Full Body",
     captionEn: "Front View — Full Body",
   },
   side: {
-    src: "./asset/via-nee-tampak-samping.webp",
+    src: "./asset/via-nee-side-potrait.webp",
     alt: "Via-nee tampak samping full body",
     captionId: "Tampak Samping — Full Body",
     captionEn: "Side View — Full Body",
   },
   back: {
-    src: "./asset/via-nee-tampak-belakang.webp",
+    src: "./asset/via-nee-back-potrait.webp",
     alt: "Via-nee tampak belakang full body",
     captionId: "Tampak Belakang — Full Body",
     captionEn: "Back View — Full Body",
@@ -185,7 +185,7 @@ const I18N = {
     bannerEyebrow: "Hyyy, yuk gabung!",
     bannerTitle: "Punya Rekomendasi Anime buat Dibahas Via-nee?",
     bannerText:
-      "Mampir ke kolom komentar YouTube atau sosmed AzhyNime buat titip judul anime yang pengen dibahas singkat berikutnya.",
+      "Mampir ke kolom komentar YouTube atau sosmed lainnya AzhyNime, titip judul anime yang pengen dibahas buat konten selanjutnya.",
     bannerBtn: "Kunjungi Channel",
     footerTag: "Bahas anime singkat & santai, bareng Via-nee.",
     footerMascot: "Via-nee",
@@ -271,7 +271,7 @@ const I18N = {
     bannerEyebrow: "Heyy, join us!",
     bannerTitle: "Got an Anime Pick for Via-nee to Cover?",
     bannerText:
-      "Drop by the comments on YouTube or our socials to suggest the next anime for a quick breakdown.",
+      "Drop by the comments on YouTube or AzhyNime’s other socials and suggest the anime you want covered in upcoming content.",
     bannerBtn: "Visit Channel",
     footerTag: "Quick & chill anime talks, with Via-nee.",
     footerMascot: "Via-nee",
@@ -446,10 +446,10 @@ function stickerText(item) {
 
 /* Gambar detail Via-nee (file terpisah, ganti nama di sini kalau beda) */
 const DETAIL_IMAGES = {
-  full: "./asset/via-nee-tampak-depan.webp",
-  face: "./asset/via-nee-detail-wajah.webp",
-  ribbon: "./asset/via-nee-detail-pita.webp",
-  belt: "./asset/via-nee-detail-sabuk.webp",
+  full: "./asset/via-nee-front-potrait.webp",
+  face: "./asset/via-nee-face-detail.webp",
+  ribbon: "./asset/via-nee-tie-detail.webp",
+  belt: "./asset/via-nee-belt-detail.webp",
 };
 
 /* Muat gambar lebih dulu supaya pergantian pertama tidak patah-patah */
@@ -486,8 +486,8 @@ window.addEventListener("load", () => {
     ...KEY_VISUALS.map((item) => item.src),
     ...Object.values(DETAIL_IMAGES),
     ...Object.values(MASCOT_VIEWS).map((view) => view.src),
-    "./asset/logo-azhynime.webp",
-    "./asset/logo-detail-mini-vianee-perosotan.webp",
+    "./asset/azhynime-logo.webp",
+    "./asset/via-nee-detail-in-logo-azhynime.webp",
   ].forEach(preloadImage);
 });
 
@@ -577,8 +577,8 @@ function initLogoZoom() {
     btn.setAttribute("aria-pressed", String(logoZoomed));
     img.classList.toggle("is-zoomed", logoZoomed);
     swapImage(img, logoZoomed
-      ? "./asset/logo-detail-mini-vianee-perosotan.webp"
-      : "./asset/logo-azhynime.webp");
+      ? "./asset/via-nee-detail-in-logo-azhynime.webp"
+      : "./asset/azhynime-logo.webp");
     img.alt = logoZoomed
       ? "Zoom mini Via-nee yang sedang bermain perosotan di garis diagonal logo AzhyNime"
       : "Logo AzhyNime dengan mini Via-nee bermain perosotan di huruf diagonal";
