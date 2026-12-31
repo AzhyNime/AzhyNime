@@ -2239,3 +2239,34 @@ html.is-loading body {
 @media (prefers-reduced-motion: reduce) {
   .loader-logo { animation: none; }
 }
+
+/* Sampul konten: selalu di tengah, berapa pun jumlahnya */
+.shorts-grid {
+  --cols: 3;
+  --gap: 1.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+}
+
+.shorts-grid[data-cols="4"] { --cols: 4; }
+.shorts-grid[data-cols="5"] { --cols: 5; --gap: 1.05rem; }
+
+.shorts-grid > .short-card {
+  width: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols) - 0.5px);
+}
+
+@media (max-width: 960px) {
+  .shorts-grid[data-cols="4"],
+  .shorts-grid[data-cols="5"] { --cols: 3; --gap: 1rem; }
+}
+
+@media (max-width: 640px) {
+  .shorts-grid[data-cols] { --cols: 2; --gap: 0.8rem; }
+}
+
+/* Jarak tombol donasi di banner */
+a[data-platform-link="saweria"] {
+  margin: 0.6rem 0 0 0.4rem;
+}

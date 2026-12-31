@@ -12,10 +12,11 @@ const SITE_CONFIG = {
   links: {
     youtube: "https://www.youtube.com/@AzhyNime",
     youtubeShorts: "https://www.youtube.com/@AzhyNime/shorts",
-    instagram: "", // contoh: "https://www.instagram.com/azhynime"
-    facebook: "",  // contoh: "https://www.facebook.com/azhynime"
-    tiktok: "",    // contoh: "https://www.tiktok.com/@azhynime"
-    sv: "",        // isi dengan link akun SV AzhyNime
+    instagram: "https://www.instagram.com/azhynime",
+    facebook: "https://www.facebook.com/share/1EdZmiW1uq/",
+    tiktok: "https://www.tiktok.com/@azhynime",
+    sv: "https://www.snackvideo.com/@AzhyNime",
+    saweria: "https://saweria.co/AzhyNime",
   },
 
   /**
@@ -176,7 +177,7 @@ const I18N = {
     zoomOutBtn: "Perkecil Logo",
     shortsTitle: "Konten Terbaru",
     latestCountDefault: "Maks. 10 Terbaru",
-    latestCountLabel: (n, max) => `${n} / ${max} Sampul Terbaru`,
+    latestCountLabel: (n) => `${n} Sampul Terbaru`,
     coverAlt: (idx) => `Sampul konten terbaru AzhyNime #${idx}`,
     ctaMoreShorts: "Lihat Shorts Lainnya di YouTube",
     socialTitle: "Ngumpul Bareng",
@@ -187,6 +188,7 @@ const I18N = {
     bannerText:
       "Mampir ke kolom komentar YouTube atau sosmed lainnya AzhyNime, titip judul anime yang pengen dibahas buat konten selanjutnya.",
     bannerBtn: "Kunjungi Channel",
+    donateBtn: "Donasi via Saweria",
     footerTag: "Bahas anime singkat & santai, bareng Via-nee.",
     footerMascot: "Via-nee",
     modalCta: "Buka Shorts di YouTube",
@@ -262,7 +264,7 @@ const I18N = {
     zoomOutBtn: "Zoom Out Logo",
     shortsTitle: "Latest Covers",
     latestCountDefault: "Top 10 Latest",
-    latestCountLabel: (n, max) => `${n} / ${max} Latest Covers`,
+    latestCountLabel: (n) => `${n} Latest Covers`,
     coverAlt: (idx) => `AzhyNime latest content cover #${idx}`,
     ctaMoreShorts: "Watch More Shorts on YouTube",
     socialTitle: "Hang Out With Us",
@@ -273,6 +275,7 @@ const I18N = {
     bannerText:
       "Drop by the comments on YouTube or AzhyNime’s other socials and suggest the anime you want covered in upcoming content.",
     bannerBtn: "Visit Channel",
+    donateBtn: "Donate via Saweria",
     footerTag: "Quick & chill anime talks, with Via-nee.",
     footerMascot: "Via-nee",
     modalCta: "Open Short on YouTube",
@@ -321,6 +324,7 @@ function applySiteConfig() {
     facebook: "Facebook",
     tiktok: "TikTok",
     sv: "SnackVideo",
+    saweria: "Saweria",
   };
 
   document.querySelectorAll("[data-platform-link]").forEach((anchor) => {
@@ -736,6 +740,13 @@ function renderLatestCovers(files) {
     .join("");
 
   grid.querySelectorAll(".short-card").forEach((card) => {
+    // Sampul yang filenya tidak ada dibuang, supaya jumlahnya sesuai yang benar-benar tampil
+    card.querySelector("img").addEventListener("error", () => {
+      card.remove();
+      const total = grid.querySelectorAll(".short-card").length;
+      grid.setAttribute("data-cols", chooseGridCols(total));
+      if (countText) countText.textContent = dict.latestCountLabel(total);
+    });
     card.addEventListener("click", () => {
       openCoverModal(card.dataset.coverSrc, card.dataset.coverAlt);
     });
