@@ -178,7 +178,7 @@ const I18N = {
     latestCountDefault: "Maks. 10 Terbaru",
     latestCountLabel: (n, max) => `${n} / ${max} Sampul Terbaru`,
     coverAlt: (idx) => `Sampul konten terbaru AzhyNime #${idx}`,
-    ctaMoreShorts: "Lihat 46+ Shorts Lainnya di YouTube",
+    ctaMoreShorts: "Lihat Shorts Lainnya di YouTube",
     socialTitle: "Ngumpul Bareng",
     socialLead:
       "AzhyNime hadir di lima platform video pendek. Pilih tempat nongkrong favoritmu dan jangan lupa follow cuy!",
@@ -264,7 +264,7 @@ const I18N = {
     latestCountDefault: "Top 10 Latest",
     latestCountLabel: (n, max) => `${n} / ${max} Latest Covers`,
     coverAlt: (idx) => `AzhyNime latest content cover #${idx}`,
-    ctaMoreShorts: "Watch 46+ More Shorts on YouTube",
+    ctaMoreShorts: "Watch More Shorts on YouTube",
     socialTitle: "Hang Out With Us",
     socialLead:
       "AzhyNime posts across five short-video platforms. Pick your favorite spot and hit follow!",
@@ -386,6 +386,8 @@ function updateTranslations() {
 
   // Refresh dynamic labels
   const kv = KEY_VISUALS[currentKvIndex];
+  const kvSticker = document.getElementById("kv-sticker-text");
+  if (kvSticker && kv) kvSticker.textContent = stickerText(kv);
   const kvLabel = document.getElementById("kv-label-text");
   if (kvLabel && kv) kvLabel.textContent = currentLang === "id" ? kv.labelId : kv.labelEn;
 
