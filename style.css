@@ -755,10 +755,10 @@ section[id] {
 .tagline-cap {
   position: absolute;
   right: -6px;
-  bottom: -0.95rem;
-  padding: 0.12rem 0.6rem;
+  bottom: -0.6rem;
+  padding: 0 0.45rem;
   font-family: var(--font-script);
-  font-size: 0.9rem;
+  font-size: 0.68rem;
   font-weight: 700;
   white-space: nowrap;
   color: var(--white);

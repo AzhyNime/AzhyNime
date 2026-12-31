@@ -6,7 +6,7 @@
 const SITE_CONFIG = {
   channelHandle: "@AzhyNime",
   youtubeSubscribers: "145",
-  youtubeVideos: "46",
+  youtubeVideos: "50+",
 
   // Ganti "" dengan link asli akun masing-masing platform
   links: {
@@ -142,9 +142,9 @@ const I18N = {
     statPlatforms: "Platform",
     ctaExplore: "Jelajahi Shorts",
     availableAt: "Ada di:",
-    introTitle: "Introduction",
+    introTitle: "Kenalan Dulu",
     introBody:
-      'Hyyy, ngumpul sini yook! <a href="#sosmed" class="inline-chip chip-blue">AzhyNime ›</a> adalah channel video pendek yang ngebahas dunia anime secara singkat, santai, dan kadang serius dikit. Mulai dari momen karakter kocak, kapal rom-com yang akhirnya berlayar, sampai fakta unik yang bikin mikir dua kali—semuanya dikemas ringkas bareng <a href="#maskot" class="inline-chip chip-red">Via-nee ›</a>, maskot resmi kami. Setiap episode <a href="#shorts" class="inline-chip chip-dark">Shorts ›</a> bisa kamu nikmati di YouTube, Instagram, Facebook, TikTok, dan SV!',
+      '<a href="#sosmed" class="inline-chip chip-blue">AzhyNime ›</a> hadir sejak 18 Oktober 2026 sebagai tempat berbagi hal-hal menarik seputar dunia anime. Mulai dari kenalan anime baru lewat sinopsis, ngebahas momen seru dan kocak di sebuah episode, sampai ngulik lebih jauh karakter dari suatu anime. Semuanya dikemas dalam video pendek dengan gaya penyampaian yang khas, santai, informatif, dan sesekali bercanda, tapi kadang juga serius. Tentunya, ditemani sama <a href="#maskot" class="inline-chip chip-red">Via-nee ›</a> sebagai maskot resmi AzhyNime!',
     hl1: "Bahasan singkat & mudah dicerna",
     hl2: "Gaya santai, humor & sedikit serius",
     hl3: "Rutin tayang lintas 5 platform",
@@ -220,7 +220,7 @@ const I18N = {
     availableAt: "Find us on:",
     introTitle: "Introduction",
     introBody:
-      'Heyy, come hang out! <a href="#sosmed" class="inline-chip chip-blue">AzhyNime ›</a> is a short-video channel covering anime in a quick, casual, and occasionally serious way. From hilarious character moments and rom-com ships setting sail to intriguing trivia—everything is hosted by <a href="#maskot" class="inline-chip chip-red">Via-nee ›</a>, our official mascot. Catch every <a href="#shorts" class="inline-chip chip-dark">Shorts ›</a> episode on YouTube, Instagram, Facebook, TikTok, and SV!',
+      '<a href="#sosmed" class="inline-chip chip-blue">AzhyNime ›</a> has been around since October 18, 2026 as a place to share interesting things from the world of anime. From discovering new anime through synopses, to talking about exciting and funny moments in an episode, to digging deeper into a character. It is all packed into short videos with a distinct style: chill, informative, with the occasional joke, and sometimes serious too. And of course, <a href="#maskot" class="inline-chip chip-red">Via-nee ›</a> comes along as the official AzhyNime mascot!',
     hl1: "Quick & easy-to-digest topics",
     hl2: "Casual, witty & slightly serious tone",
     hl3: "Active across 5 short-video platforms",
