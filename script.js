@@ -80,14 +80,6 @@ const KEY_VISUALS = [
     labelEn: "Sky Banner",
     isLogo: false,
   },
-  {
-    src: "./asset/logo-azhynime.webp",
-    alt: "Logo lingkaran resmi AzhyNime dengan mini Via-nee bermain perosotan",
-    sticker: "official logo",
-    labelId: "Logo & Mini Via-nee",
-    labelEn: "Logo & Mini Via-nee",
-    isLogo: true,
-  },
 ];
 
 const MASCOT_VIEWS = {
@@ -126,7 +118,7 @@ const I18N = {
     drawerSocial: "Platform Sosmed",
     drawerNote: "Hadir di YouTube, Instagram, Facebook, TikTok, dan SnackVideo.",
     ctaYoutube: "Tonton di YouTube",
-    heroMascotTag: "with Via-nee",
+    heroMascotTag: "sama Via-nee",
     heroCap: "Kadang Serius Dikit",
     statViewsValue: "72rb+",
     heroTagline: "BAHAS ANIME SINGKAT & SANTAI!",
@@ -153,17 +145,30 @@ const I18N = {
     profileDesc:
       "Via-nee merupakan maskot sekaligus wajah publik AzhyNime. Dengan kepribadian yang ceria, ekspresif, dan sedikit usil, ia hadir di setiap video AzhyNime untuk menemani kalian.",
     traitHeading: "Ciri-ciri Via-nee",
+    traitHairLabel: "Rambut",
+    traitHairVal: "Hitam charcoal, sangat panjang, ponytail tinggi",
+    traitBangsLabel: "Poni",
+    traitBangsVal: "Poni jatuh di antara mata, helaian panjang di samping wajah",
+    traitEyesLabel: "Mata",
+    traitEyesVal: "Merah crimson",
+    traitTopLabel: "Atasan",
+    traitTopVal: "Kemeja putih berkerah, dimasukkan ke rok",
+    traitRibbonLabel: "Pita",
+    traitRibbonVal: "Pita tali merah di kerah",
+    traitOutfitLabel: "Outer",
+    traitOutfitVal: "Cardigan gelap oversized, melorot di bahu",
+    traitSkirtLabel: "Rok",
+    traitSkirtVal: "Rok mini lipit hitam",
+    traitBeltLabel: "Sabuk",
+    traitBeltVal: "Sabuk hitam dengan gesper perak",
+    traitSocksLabel: "Kaus kaki",
+    traitSocksVal: "Putih, model longgar",
+    traitShoesLabel: "Sepatu",
+    traitShoesVal: "Loafers hitam bersol tebal",
     zoomFull: "Utuh",
     zoomFace: "Wajah & Mata",
     zoomRibbon: "Pita Merah",
     zoomBelt: "Sabuk & Rok",
-    zoomShoes: "Sepatu",
-    traitHairLabel: "Rambut",
-    traitHairVal: "Ponytail tinggi hitam charcoal",
-    traitEyesLabel: "Mata",
-    traitEyesVal: "Merah crimson (aksen pita senada)",
-    traitOutfitLabel: "Outfit",
-    traitOutfitVal: "Kemeja putih, pita merah, cardigan gelap oversized",
     easterTag: "Detail Rahasia Logo",
     logoStoryText:
       "Coba perhatikan garis tengah logo AzhyNime: ada Via-nee versi mini yang lagi meluncur main perosotan!",
@@ -226,17 +231,30 @@ const I18N = {
     profileDesc:
       "Via-nee is the mascot and public face of AzhyNime. Cheerful, expressive, and a little mischievous, she appears in every AzhyNime video to keep you company.",
     traitHeading: "Via-nee's Features",
+    traitHairLabel: "Hair",
+    traitHairVal: "Very long charcoal black, high ponytail",
+    traitBangsLabel: "Bangs",
+    traitBangsVal: "Falling between her eyes, long side strands",
+    traitEyesLabel: "Eyes",
+    traitEyesVal: "Crimson red",
+    traitTopLabel: "Top",
+    traitTopVal: "Tucked-in white collared shirt",
+    traitRibbonLabel: "Ribbon",
+    traitRibbonVal: "Red string ribbon at the collar",
+    traitOutfitLabel: "Outerwear",
+    traitOutfitVal: "Oversized dark cardigan worn off the shoulders",
+    traitSkirtLabel: "Skirt",
+    traitSkirtVal: "Black pleated mini skirt",
+    traitBeltLabel: "Belt",
+    traitBeltVal: "Black belt with a silver buckle",
+    traitSocksLabel: "Socks",
+    traitSocksVal: "White slouch socks",
+    traitShoesLabel: "Shoes",
+    traitShoesVal: "Black chunky loafers",
     zoomFull: "Full",
     zoomFace: "Face & Eyes",
     zoomRibbon: "Red Ribbon",
     zoomBelt: "Belt & Skirt",
-    zoomShoes: "Shoes",
-    traitHairLabel: "Hair",
-    traitHairVal: "High charcoal-black ponytail",
-    traitEyesLabel: "Eyes",
-    traitEyesVal: "Crimson red (matches her ribbon)",
-    traitOutfitLabel: "Outfit",
-    traitOutfitVal: "White shirt, crimson ribbon, oversized dark cardigan",
     easterTag: "Hidden Logo Detail",
     logoStoryText:
       "Look closely at the middle stroke of AzhyNime's logo: a tiny Via-nee is sliding down it like a playground slide!",
@@ -419,6 +437,58 @@ function initDrawer() {
   });
 }
 
+/* "Mascot" ditulis "Maskot" di mode Indonesia */
+function stickerText(item) {
+  return item.sticker === "Mascot" && currentLang === "id" ? "Maskot" : item.sticker;
+}
+
+/* Gambar detail Via-nee (file terpisah, ganti nama di sini kalau beda) */
+const DETAIL_IMAGES = {
+  full: "./asset/via-nee-tampak-depan.webp",
+  face: "./asset/via-nee-detail-wajah.webp",
+  ribbon: "./asset/via-nee-detail-pita.webp",
+  belt: "./asset/via-nee-detail-sabuk.webp",
+};
+
+/* Muat gambar lebih dulu supaya pergantian pertama tidak patah-patah */
+const imageCache = {};
+function preloadImage(src) {
+  if (!imageCache[src]) {
+    const pre = new Image();
+    pre.src = src;
+    imageCache[src] = { el: pre, ready: pre.decode().catch(() => {}) };
+  }
+  return imageCache[src].ready;
+}
+
+/* Efek zoom yang sama untuk semua pergantian gambar */
+function playZoom(img) {
+  img.classList.remove("zoom-pop");
+  void img.offsetWidth;
+  img.classList.add("zoom-pop");
+}
+
+/* Ganti gambar setelah siap, lalu jalankan efek zoom */
+function swapImage(img, src, alt) {
+  img.dataset.next = src;
+  preloadImage(src).then(() => {
+    if (img.dataset.next !== src) return;
+    img.src = src;
+    if (alt) img.alt = alt;
+    playZoom(img);
+  });
+}
+
+window.addEventListener("load", () => {
+  [
+    ...KEY_VISUALS.map((item) => item.src),
+    ...Object.values(DETAIL_IMAGES),
+    ...Object.values(MASCOT_VIEWS).map((view) => view.src),
+    "./asset/logo-azhynime.webp",
+    "./asset/logo-detail-mini-vianee-perosotan.webp",
+  ].forEach(preloadImage);
+});
+
 /* Hero Tablet Key Visual Switcher */
 function initKeyVisualSwitcher() {
   const img = document.getElementById("key-visual-img");
@@ -440,38 +510,17 @@ function initKeyVisualSwitcher() {
         b.setAttribute("aria-selected", String(active));
       });
 
-      img.classList.add("is-switching");
-      setTimeout(() => {
-        img.src = item.src;
-        img.alt = item.alt;
-        img.classList.toggle("is-logo-mode", item.isLogo);
-        if (sticker) sticker.textContent = item.sticker;
-        if (overlayLabel) {
-          overlayLabel.textContent = currentLang === "id" ? item.labelId : item.labelEn;
-        }
-        img.classList.remove("is-switching");
-      }, 160);
+      img.classList.toggle("is-logo-mode", item.isLogo);
+      if (sticker) sticker.textContent = stickerText(item);
+      if (overlayLabel) {
+        overlayLabel.textContent = currentLang === "id" ? item.labelId : item.labelEn;
+      }
+      swapImage(img, item.src, item.alt);
     });
   });
 }
 
 /* Mascot Turnaround Viewer */
-/* Gambar detail Via-nee (file terpisah, ganti nama di sini kalau beda) */
-const DETAIL_IMAGES = {
-  full: "./asset/via-nee-tampak-depan.webp",
-  face: "./asset/via-nee-detail-wajah.webp",
-  ribbon: "./asset/via-nee-detail-pita.webp",
-  belt: "./asset/via-nee-detail-sabuk.webp",
-  shoes: "./asset/via-nee-detail-sepatu.webp",
-};
-
-/* Efek zoom yang sama untuk logo dan detail Via-nee */
-function playZoom(img) {
-  img.classList.remove("zoom-pop");
-  void img.offsetWidth;
-  img.classList.add("zoom-pop");
-}
-
 function markDetail(key) {
   document.querySelectorAll("#detail-zoom [data-zoom]").forEach((btn) => {
     const active = btn.dataset.zoom === key;
@@ -480,22 +529,19 @@ function markDetail(key) {
   });
 }
 
-function setDetailZoom(key) {
-  const img = document.getElementById("mascot-stage-img");
-  if (!img || !DETAIL_IMAGES[key]) return;
-  img.src = DETAIL_IMAGES[key];
-  markDetail(key);
-  playZoom(img);
-}
-
 function initMascotViewer() {
-  document.querySelectorAll("#detail-zoom [data-zoom]").forEach((btn) => {
-    btn.addEventListener("click", () => setDetailZoom(btn.dataset.zoom));
-  });
   const img = document.getElementById("mascot-stage-img");
-  const label = document.getElementById("mascot-view-label");
+  const detail = document.getElementById("detail-zoom");
   const tabs = document.querySelectorAll(".view-tab[data-view]");
   if (!img || !tabs.length) return;
+
+  document.querySelectorAll("#detail-zoom [data-zoom]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.zoom;
+      markDetail(key);
+      swapImage(img, DETAIL_IMAGES[key]);
+    });
+  });
 
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
@@ -503,8 +549,6 @@ function initMascotViewer() {
       const data = MASCOT_VIEWS[view];
       if (!data || view === currentMascotView) return;
       currentMascotView = view;
-      markDetail("full");
-      document.getElementById("detail-zoom").hidden = view !== "front";
 
       tabs.forEach((t) => {
         const active = t.dataset.view === view;
@@ -512,15 +556,9 @@ function initMascotViewer() {
         t.setAttribute("aria-selected", String(active));
       });
 
-      img.classList.add("is-switching");
-      setTimeout(() => {
-        img.src = data.src;
-        img.alt = data.alt;
-        if (label) {
-          label.textContent = currentLang === "id" ? data.captionId : data.captionEn;
-        }
-        img.classList.remove("is-switching");
-      }, 140);
+      markDetail("full");
+      if (detail) detail.hidden = view !== "front";
+      swapImage(img, data.src, data.alt);
     });
   });
 }
@@ -536,10 +574,9 @@ function initLogoZoom() {
     logoZoomed = !logoZoomed;
     btn.setAttribute("aria-pressed", String(logoZoomed));
     img.classList.toggle("is-zoomed", logoZoomed);
-    playZoom(img);
-    img.src = logoZoomed
+    swapImage(img, logoZoomed
       ? "./asset/logo-detail-mini-vianee-perosotan.webp"
-      : "./asset/logo-azhynime.webp";
+      : "./asset/logo-azhynime.webp");
     img.alt = logoZoomed
       ? "Zoom mini Via-nee yang sedang bermain perosotan di garis diagonal logo AzhyNime"
       : "Logo AzhyNime dengan mini Via-nee bermain perosotan di huruf diagonal";

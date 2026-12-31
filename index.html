@@ -177,8 +177,6 @@
                 />
                 <div class="kv-overlay-tag" id="kv-overlay-tag">
                   <span>Via-nee</span>
-                  <span class="kv-dot">•</span>
-                  <span id="kv-label-text">Wink Mode</span>
                 </div>
               </div>
               <div class="tablet-home-btn" aria-hidden="true"></div>
@@ -186,7 +184,7 @@
 
             <!-- Tilted sticker badge like reference's "key visual" sticker -->
             <div class="kv-sticker" id="kv-sticker">
-              <span id="kv-sticker-text">Mascot</span>
+              <span id="kv-sticker-text">Maskot</span>
             </div>
 
             <!-- Circular visual switcher bubbles (side on desktop/tablet, row below on narrow mobile) -->
@@ -224,17 +222,6 @@
               >
                 <img src="./asset/via-nee-banner-langit.webp" alt="" />
               </button>
-              <button
-                type="button"
-                class="kv-thumb kv-thumb-logo"
-                id="kv-btn-3"
-                role="tab"
-                aria-selected="false"
-                aria-label="Key visual 04: Logo Resmi AzhyNime"
-                data-kv-index="3"
-              >
-                <img src="./asset/logo-azhynime.webp" alt="" />
-              </button>
             </div>
           </div>
         </div>
@@ -251,7 +238,7 @@
             />
             <div class="hero-handle-block">
               <span class="hero-handle">@AzhyNime</span>
-              <span class="hero-mascot-tag" data-i18n="heroMascotTag">with Via-nee</span>
+              <span class="hero-mascot-tag" data-i18n="heroMascotTag">sama Via-nee</span>
             </div>
           </div>
 
@@ -327,7 +314,7 @@
       <div class="container intro-wrap">
         <!-- Peeking Via-nee sticker portrait (top-left, echoing reference) -->
         <div class="peek-sticker peek-left" aria-hidden="true">
-          <img src="./asset/via-nee-peek-wink.webp" alt="" />
+          <img src="./asset/via-nee-intro-1.webp" alt="" onerror="this.onerror=null;this.src='./asset/via-nee-peek-wink.webp'" />
         </div>
 
         <div class="intro-card reveal">
@@ -361,7 +348,7 @@
 
         <!-- Peeking Via-nee sticker portrait (bottom-right) -->
         <div class="peek-sticker peek-right" aria-hidden="true">
-          <img src="./asset/via-nee-peek-santai.webp" alt="" />
+          <img src="./asset/via-nee-intro-2.webp" alt="" onerror="this.onerror=null;this.src='./asset/via-nee-peek-santai.webp'" />
         </div>
       </div>
     </section>
@@ -432,12 +419,8 @@
               <button type="button" class="view-tab" data-zoom="face" aria-pressed="false" data-i18n="zoomFace">Wajah &amp; Mata</button>
               <button type="button" class="view-tab" data-zoom="ribbon" aria-pressed="false" data-i18n="zoomRibbon">Pita Merah</button>
               <button type="button" class="view-tab" data-zoom="belt" aria-pressed="false" data-i18n="zoomBelt">Sabuk &amp; Rok</button>
-              <button type="button" class="view-tab" data-zoom="shoes" aria-pressed="false" data-i18n="zoomShoes">Sepatu</button>
             </div>
 
-            <div class="mascot-canvas-caption">
-              <span class="caption-tag">Character Sheet</span>
-            </div>
           </div>
 
           <!-- Right: Profile Sheet + Official Logo Easter Egg -->
@@ -455,15 +438,43 @@
               <dl class="trait-list">
                 <div class="trait-item">
                   <dt data-i18n="traitHairLabel">Rambut</dt>
-                  <dd data-i18n="traitHairVal">Ponytail tinggi hitam charcoal</dd>
+                  <dd data-i18n="traitHairVal">Hitam charcoal, sangat panjang, ponytail tinggi</dd>
+                </div>
+                <div class="trait-item">
+                  <dt data-i18n="traitBangsLabel">Poni</dt>
+                  <dd data-i18n="traitBangsVal">Poni jatuh di antara mata, helaian panjang di samping wajah</dd>
                 </div>
                 <div class="trait-item">
                   <dt data-i18n="traitEyesLabel">Mata</dt>
-                  <dd data-i18n="traitEyesVal">Merah crimson (aksen pita senada)</dd>
+                  <dd data-i18n="traitEyesVal">Merah crimson</dd>
                 </div>
                 <div class="trait-item">
-                  <dt data-i18n="traitOutfitLabel">Outfit</dt>
-                  <dd data-i18n="traitOutfitVal">Kemeja putih, pita merah, cardigan gelap oversized</dd>
+                  <dt data-i18n="traitTopLabel">Atasan</dt>
+                  <dd data-i18n="traitTopVal">Kemeja putih berkerah, dimasukkan ke rok</dd>
+                </div>
+                <div class="trait-item">
+                  <dt data-i18n="traitRibbonLabel">Pita</dt>
+                  <dd data-i18n="traitRibbonVal">Pita tali merah di kerah</dd>
+                </div>
+                <div class="trait-item">
+                  <dt data-i18n="traitOutfitLabel">Outer</dt>
+                  <dd data-i18n="traitOutfitVal">Cardigan gelap oversized, melorot di bahu</dd>
+                </div>
+                <div class="trait-item">
+                  <dt data-i18n="traitSkirtLabel">Rok</dt>
+                  <dd data-i18n="traitSkirtVal">Rok mini lipit hitam</dd>
+                </div>
+                <div class="trait-item">
+                  <dt data-i18n="traitBeltLabel">Sabuk</dt>
+                  <dd data-i18n="traitBeltVal">Sabuk hitam dengan gesper perak</dd>
+                </div>
+                <div class="trait-item">
+                  <dt data-i18n="traitSocksLabel">Kaus kaki</dt>
+                  <dd data-i18n="traitSocksVal">Putih, model longgar</dd>
+                </div>
+                <div class="trait-item">
+                  <dt data-i18n="traitShoesLabel">Sepatu</dt>
+                  <dd data-i18n="traitShoesVal">Loafers hitam bersol tebal</dd>
                 </div>
               </dl>
 
@@ -723,7 +734,7 @@
         <a href="#sosmed" data-i18n="navSocial">SOSMED</a>
       </div>
 
-      <p class="footer-copy">© <span id="footer-year">2026</span> AzhyNime · @AzhyNime</p>
+      <p class="footer-copy">© <span id="footer-year">2026</span> AzhyNime</p>
     </div>
   </footer>
 
