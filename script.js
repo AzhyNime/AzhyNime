@@ -59,7 +59,7 @@ const KEY_VISUALS = [
   {
     src: "./asset/via-nee-wink.webp",
     alt: "Via-nee, maskot AzhyNime, sedang tersenyum dan mengedipkan mata",
-    sticker: "key visual 01",
+    sticker: "Mascot",
     labelId: "Wink Mode",
     labelEn: "Wink Mode",
     isLogo: false,
@@ -67,7 +67,7 @@ const KEY_VISUALS = [
   {
     src: "./asset/via-nee-santai.webp",
     alt: "Via-nee dengan senyum santai dan latar bokeh biru langit",
-    sticker: "key visual 02",
+    sticker: "Mascot",
     labelId: "Santai Mode",
     labelEn: "Chill Mode",
     isLogo: false,
@@ -75,7 +75,7 @@ const KEY_VISUALS = [
   {
     src: "./asset/via-nee-banner-langit.webp",
     alt: "Banner langit biru AzhyNime dengan Via-nee ekspresi smug",
-    sticker: "key visual 03",
+    sticker: "Mascot",
     labelId: "Banner Langit",
     labelEn: "Sky Banner",
     isLogo: false,
@@ -132,10 +132,12 @@ const I18N = {
     drawerSocial: "Platform Sosmed",
     drawerNote: "Hadir di YouTube, Instagram, Facebook, TikTok, dan SV.",
     ctaYoutube: "Tonton di YouTube",
-    heroMascotTag: "bersama Via-nee",
+    heroMascotTag: "with Via-nee",
+    heroCap: "Kadang Serius Dikit",
+    statViewsValue: "72rb+",
     heroTagline: "BAHAS ANIME SINGKAT & SANTAI!",
-    heroSub: "Kadang juga serius dikit — hadir lewat video pendek di 5 platform favoritmu.",
-    statSubs: "Subscriber YT",
+    heroSub: "Mulai dari sinopsis, momen menarik, sampai karakter favorit lu, mungkin....",
+    statViews: "Views YT",
     statVideos: "Video Shorts",
     statPlatforms: "Platform",
     ctaExplore: "Jelajahi Shorts",
@@ -208,8 +210,10 @@ const I18N = {
     ctaYoutube: "Watch on YouTube",
     heroMascotTag: "with Via-nee",
     heroTagline: "QUICK & CHILL ANIME TALKS!",
-    heroSub: "With a little serious twist — served as bite-sized shorts across 5 platforms.",
-    statSubs: "YT Subscribers",
+    heroCap: "A Bit Serious Sometimes",
+    statViewsValue: "72K+",
+    heroSub: "From synopses and fun moments to your favorite characters, maybe....",
+    statViews: "YT Views",
     statVideos: "Short Videos",
     statPlatforms: "Platforms",
     ctaExplore: "Explore Shorts",
@@ -298,9 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* Apply links & basic stats from SITE_CONFIG */
 function applySiteConfig() {
-  const subsEl = document.getElementById("stat-subs");
   const vidsEl = document.getElementById("stat-videos");
-  if (subsEl) subsEl.textContent = SITE_CONFIG.youtubeSubscribers;
   if (vidsEl) vidsEl.textContent = SITE_CONFIG.youtubeVideos;
 
   const yearEl = document.getElementById("footer-year");
