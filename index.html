@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AzhyNime — Bahas Anime Singkat &amp; Santai Bareng Via-nee</title>
+  <meta
+    name="description"
+    content="Landing page resmi AzhyNime (@AzhyNime). Channel video pendek yang ngebahas anime secara singkat dan santai, kadang serius dikit, bareng maskot Via-nee di YT, IG, FB, TT, dan SV."
+  />
+  <meta property="og:title" content="AzhyNime — Bahas Anime Singkat &amp; Santai" />
+  <meta
+    property="og:description"
+    content="Hyyy, ngumpul sini yook! Kenalan sama Via-nee dan tonton Shorts anime dari AzhyNime di YT, IG, FB, TT, dan SV."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./asset/via-nee-banner-langit.webp" />
+  <link rel="icon" type="image/webp" href="./asset/logo-azhynime.webp" />
+
+  <!-- Google Fonts: rounded anime-pop display + sharp Indonesian sans + expressive script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Kalam:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Subtle outer frame accent inspired by anime zine websites -->
+  <div class="page-frame" aria-hidden="true"></div>
+
+  <!-- ================= STICKY FLOATING HEADER ================= -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <!-- Language switcher (inspired by JP|EN reference) -->
+      <div class="lang-switch" role="group" aria-label="Pilih bahasa">
+        <button
+          type="button"
+          class="lang-btn is-active"
+          id="lang-id-btn"
+          data-lang="id"
+          aria-pressed="true"
+        >
+          ID
+        </button>
+        <button
+          type="button"
+          class="lang-btn"
+          id="lang-en-btn"
+          data-lang="en"
+          aria-pressed="false"
+        >
+          EN
+        </button>
+      </div>
+
+      <!-- Center quick nav pills -->
+      <nav class="header-nav" aria-label="Navigasi utama">
+        <a href="#top" class="nav-pill is-active" id="nav-top" data-i18n="navTop">BERANDA</a>
+        <a href="#shorts" class="nav-pill" id="nav-shorts" data-i18n="navShorts">SHORTS</a>
+        <a href="#sosmed" class="nav-pill" id="nav-social" data-i18n="navSocial">SOSMED</a>
+      </nav>
+
+      <!-- Chunky stamp menu button (AzhyNime badge style) -->
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle-btn"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="nav-drawer"
+      >
+        <span class="menu-toggle-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= SLIDE-OUT MENU DRAWER ================= -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="nav-drawer" id="nav-drawer" aria-hidden="true" aria-label="Menu situs">
+    <div class="drawer-head">
+      <div class="drawer-brand">
+        <img src="./asset/logo-azhynime.webp" alt="Logo AzhyNime" width="44" height="44" />
+        <div>
+          <strong>AzhyNime</strong>
+          <span>@AzhyNime</span>
+        </div>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close-btn" aria-label="Tutup menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="drawer-links">
+      <a href="#top" class="drawer-link" data-drawer-link>
+        <span data-i18n="drawerHome">Beranda</span>
+        <span class="drawer-arrow">›</span>
+      </a>
+      <a href="#tentang" class="drawer-link" data-drawer-link>
+        <span data-i18n="drawerIntro">Tentang AzhyNime</span>
+        <span class="drawer-arrow">›</span>
+      </a>
+      <a href="#maskot" class="drawer-link" data-drawer-link>
+        <span data-i18n="drawerMascot">Maskot &amp; Logo (Via-nee)</span>
+        <span class="drawer-arrow">›</span>
+      </a>
+      <a href="#shorts" class="drawer-link" data-drawer-link>
+        <span data-i18n="drawerShorts">Konten Terbaru</span>
+        <span class="drawer-arrow">›</span>
+      </a>
+      <a href="#sosmed" class="drawer-link" data-drawer-link>
+        <span data-i18n="drawerSocial">Platform Sosmed</span>
+        <span class="drawer-arrow">›</span>
+      </a>
+    </nav>
+
+    <div class="drawer-footer">
+      <p class="drawer-note" data-i18n="drawerNote">
+        Hadir di YouTube, Instagram, Facebook, TikTok, dan SV.
+      </p>
+      <a
+        href="https://www.youtube.com/@AzhyNime"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-sticker btn-red drawer-cta"
+        data-platform-link="youtube"
+      >
+        <span data-i18n="ctaYoutube">Tonton di YouTube</span>
+        <span>↗</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main id="top">
+    <!-- ========== HERO SECTION (diagonal sky-blue stripes + tablet key visual) ========== -->
+    <section class="hero-section" aria-labelledby="hero-title">
+      <!-- Floating anime-zine SVG doodle accents (paper planes, sparkles, stars) -->
+      <svg class="doodle doodle-plane-1" viewBox="0 0 90 56" aria-hidden="true">
+        <path d="M4 28L85 6L56 50L44 33L4 28Z" fill="#FFFFFF" stroke="#23262E" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M44 33L85 6" stroke="#2B8FFF" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <svg class="doodle doodle-star-1" viewBox="0 0 60 60" aria-hidden="true">
+        <path d="M30 4L37 22L56 23L41 35L46 54L30 43L14 54L19 35L4 23L23 22Z" fill="#FFFFFF" stroke="#23262E" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+      <svg class="doodle doodle-spark-1" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 2C24 16 32 24 46 24C32 24 24 32 24 46C24 32 16 24 2 24C16 24 24 16 24 2Z" fill="#D63A48" stroke="#23262E" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <svg class="doodle doodle-squiggle-1" viewBox="0 0 110 28" aria-hidden="true">
+        <path d="M5 18Q18 2 30 15T56 15T82 15T105 12" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/>
+        <path d="M5 18Q18 2 30 15T56 15T82 15T105 12" fill="none" stroke="#23262E" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <svg class="doodle doodle-plane-2" viewBox="0 0 70 44" aria-hidden="true">
+        <path d="M4 20L66 4L44 38L34 25L4 20Z" fill="#EAF5FF" stroke="#23262E" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M34 25L66 4" stroke="#D63A48" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+
+      <div class="container hero-grid">
+        <!-- Left/Top: Chunky Tablet Showcase Frame with switchable Key Visuals -->
+        <div class="hero-visual-col">
+          <div class="tablet-wrapper">
+            <div class="tablet-frame">
+              <div class="tablet-camera" aria-hidden="true"></div>
+              <div class="tablet-screen">
+                <img
+                  id="key-visual-img"
+                  src="./asset/via-nee-wink.webp"
+                  alt="Via-nee, maskot AzhyNime, sedang tersenyum dan mengedipkan mata"
+                  class="key-visual-img"
+                />
+                <div class="kv-overlay-tag" id="kv-overlay-tag">
+                  <span>Via-nee</span>
+                  <span class="kv-dot">•</span>
+                  <span id="kv-label-text">Wink Mode</span>
+                </div>
+              </div>
+              <div class="tablet-home-btn" aria-hidden="true"></div>
+            </div>
+
+            <!-- Tilted sticker badge like reference's "key visual" sticker -->
+            <div class="kv-sticker" id="kv-sticker">
+              <span id="kv-sticker-text">key visual 01</span>
+            </div>
+
+            <!-- Circular visual switcher bubbles (side on desktop/tablet, row below on narrow mobile) -->
+            <div class="kv-switcher" role="tablist" aria-label="Pilih tampilan key visual Via-nee">
+              <button
+                type="button"
+                class="kv-thumb is-active"
+                id="kv-btn-0"
+                role="tab"
+                aria-selected="true"
+                aria-label="Key visual 01: Via-nee Wink"
+                data-kv-index="0"
+              >
+                <img src="./asset/via-nee-wink.webp" alt="" />
+              </button>
+              <button
+                type="button"
+                class="kv-thumb"
+                id="kv-btn-1"
+                role="tab"
+                aria-selected="false"
+                aria-label="Key visual 02: Via-nee Senyum Santai"
+                data-kv-index="1"
+              >
+                <img src="./asset/via-nee-santai.webp" alt="" />
+              </button>
+              <button
+                type="button"
+                class="kv-thumb"
+                id="kv-btn-2"
+                role="tab"
+                aria-selected="false"
+                aria-label="Key visual 03: Banner Langit AzhyNime"
+                data-kv-index="2"
+              >
+                <img src="./asset/via-nee-banner-langit.webp" alt="" />
+              </button>
+              <button
+                type="button"
+                class="kv-thumb kv-thumb-logo"
+                id="kv-btn-3"
+                role="tab"
+                aria-selected="false"
+                aria-label="Key visual 04: Logo Resmi AzhyNime"
+                data-kv-index="3"
+              >
+                <img src="./asset/logo-azhynime.webp" alt="" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right/Bottom: Brand Lockup & Primary CTAs -->
+        <div class="hero-copy-col">
+          <div class="hero-logo-lockup">
+            <img
+              src="./asset/logo-azhynime.webp"
+              alt="Logo lingkaran AzhyNime dengan mini Via-nee bermain perosotan"
+              class="hero-logo-mark"
+              width="76"
+              height="76"
+            />
+            <div class="hero-handle-block">
+              <span class="hero-handle">@AzhyNime</span>
+              <span class="hero-mascot-tag" data-i18n="heroMascotTag">bersama Via-nee</span>
+            </div>
+          </div>
+
+          <h1 class="hero-title" id="hero-title">
+            <span class="title-azhy">Azhy</span><span class="title-nime">Nime</span>
+          </h1>
+
+          <p class="hero-tagline" data-i18n="heroTagline">
+            BAHAS ANIME SINGKAT &amp; SANTAI!
+          </p>
+          <p class="hero-sub" data-i18n="heroSub">
+            Kadang juga serius dikit — hadir lewat video pendek di 5 platform favoritmu.
+          </p>
+
+          <!-- Compact channel stats strip (real numbers from YouTube screenshot) -->
+          <div class="hero-stats" aria-label="Statistik kanal YouTube AzhyNime">
+            <div class="stat-chip">
+              <strong id="stat-subs">145</strong>
+              <span data-i18n="statSubs">Subscriber YT</span>
+            </div>
+            <div class="stat-chip">
+              <strong id="stat-videos">46</strong>
+              <span data-i18n="statVideos">Video Shorts</span>
+            </div>
+            <div class="stat-chip stat-chip-accent">
+              <strong>5</strong>
+              <span data-i18n="statPlatforms">Platform</span>
+            </div>
+          </div>
+
+          <!-- Action buttons -->
+          <div class="hero-actions">
+            <a href="#shorts" class="btn-sticker btn-red" id="hero-cta-shorts">
+              <span data-i18n="ctaExplore">Jelajahi Shorts</span>
+              <span>↓</span>
+            </a>
+            <a
+              href="https://www.youtube.com/@AzhyNime"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-sticker btn-white"
+              id="hero-cta-yt"
+              data-platform-link="youtube"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="#D63A48" aria-hidden="true">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+              </svg>
+              <span>YouTube</span>
+            </a>
+          </div>
+
+          <!-- Quick platform mini-row -->
+          <div class="hero-platform-strip" aria-label="Platform AzhyNime">
+            <span class="strip-label" data-i18n="availableAt">Ada di:</span>
+            <a href="#sosmed" class="mini-plat-pill">YT</a>
+            <a href="#sosmed" class="mini-plat-pill">IG</a>
+            <a href="#sosmed" class="mini-plat-pill">FB</a>
+            <a href="#sosmed" class="mini-plat-pill">TT</a>
+            <a href="#sosmed" class="mini-plat-pill">SV</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scalloped wave divider into notebook grid section -->
+      <div class="wave-divider" aria-hidden="true">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+          <path
+            d="M0,44 C48,14 96,74 144,44 C192,14 240,74 288,44 C336,14 384,74 432,44 C480,14 528,74 576,44 C624,14 672,74 720,44 C768,14 816,74 864,44 C912,14 960,74 1008,44 C1056,14 1104,74 1152,44 C1200,14 1248,74 1296,44 C1344,14 1392,74 1440,44 L1440,80 L0,80 Z"
+            fill="#FFFFFF"
+          />
+          <path
+            d="M0,44 C48,14 96,74 144,44 C192,14 240,74 288,44 C336,14 384,74 432,44 C480,14 528,74 576,44 C624,14 672,74 720,44 C768,14 816,74 864,44 C912,14 960,74 1008,44 C1056,14 1104,74 1152,44 C1200,14 1248,74 1296,44 C1344,14 1392,74 1440,44"
+            fill="none"
+            stroke="#23262E"
+            stroke-width="3.5"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ========== INTRODUCTION SECTION (airy graph-paper + peeking mascot + inline pill chips) ========== -->
+    <section class="intro-section" id="tentang" aria-labelledby="intro-heading">
+      <div class="container intro-wrap">
+        <!-- Peeking Via-nee sticker portrait (top-left, echoing reference) -->
+        <div class="peek-sticker peek-left" aria-hidden="true">
+          <img src="./asset/via-nee-peek-wink.webp" alt="" />
+        </div>
+
+        <div class="intro-card reveal">
+          <div class="section-heading-wrap">
+            <h2 class="script-heading" id="intro-heading" data-i18n="introTitle">Introduction</h2>
+            <svg class="heading-wave" viewBox="0 0 260 20" aria-hidden="true">
+              <path d="M6 12Q30 2 54 12T102 12T150 12T198 12T254 12" fill="none" stroke="#55ADFF" stroke-width="7" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <p class="intro-prose" id="intro-prose-id" data-i18n-html="introBody">
+            Hyyy, ngumpul sini yook!
+            <a href="#sosmed" class="inline-chip chip-blue">AzhyNime ›</a>
+            adalah channel video pendek yang ngebahas dunia anime secara singkat, santai, dan
+            kadang serius dikit. Mulai dari momen karakter kocak, kapal rom-com yang akhirnya
+            berlayar, sampai fakta unik yang bikin mikir dua kali—semuanya dikemas ringkas bareng
+            <a href="#maskot" class="inline-chip chip-red">Via-nee ›</a>,
+            maskot resmi kami. Setiap episode
+            <a href="#shorts" class="inline-chip chip-dark">Shorts ›</a>
+            bisa kamu nikmati di YouTube, Instagram, Facebook, TikTok, dan SV!
+          </p>
+
+          <!-- Three concise flavor notes -->
+          <div class="intro-highlights">
+            <div class="highlight-pill">
+              <span class="hp-dot hp-sky"></span>
+              <span data-i18n="hl1">Bahasan singkat &amp; mudah dicerna</span>
+            </div>
+            <div class="highlight-pill">
+              <span class="hp-dot hp-red"></span>
+              <span data-i18n="hl2">Gaya santai, humor &amp; sedikit serius</span>
+            </div>
+            <div class="highlight-pill">
+              <span class="hp-dot hp-dark"></span>
+              <span data-i18n="hl3">Rutin tayang lintas 5 platform</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Peeking Via-nee sticker portrait (bottom-right) -->
+        <div class="peek-sticker peek-right" aria-hidden="true">
+          <img src="./asset/via-nee-peek-santai.webp" alt="" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MASCOT & LOGO SECTION (Via-nee turnaround + mini slide Easter egg) ========== -->
+    <section class="mascot-section" id="maskot" aria-labelledby="mascot-heading">
+      <div class="container">
+        <div class="section-heading-wrap center">
+          <h2 class="script-heading" id="mascot-heading" data-i18n="mascotTitle">Via-nee &amp; Logo</h2>
+          <svg class="heading-wave" viewBox="0 0 260 20" aria-hidden="true">
+            <path d="M6 12Q30 2 54 12T102 12T150 12T198 12T254 12" fill="none" stroke="#D63A48" stroke-width="6.5" stroke-linecap="round"/>
+          </svg>
+          <p class="section-lead" data-i18n="mascotLead">
+            Kenali karakter maskot resmi AzhyNime dari berbagai sisi, plus detail tersembunyi di dalam logo kami.
+          </p>
+        </div>
+
+        <div class="mascot-grid reveal">
+          <!-- Left: Interactive Turnaround Viewer -->
+          <div class="mascot-stage-card">
+            <div class="mascot-view-tabs" role="tablist" aria-label="Pilih sudut pandang Via-nee">
+              <button
+                type="button"
+                class="view-tab is-active"
+                id="view-tab-all"
+                role="tab"
+                aria-selected="true"
+                data-view="all"
+                data-i18n="viewAll"
+              >
+                3 Sisi
+              </button>
+              <button
+                type="button"
+                class="view-tab"
+                id="view-tab-front"
+                role="tab"
+                aria-selected="false"
+                data-view="front"
+                data-i18n="viewFront"
+              >
+                Depan
+              </button>
+              <button
+                type="button"
+                class="view-tab"
+                id="view-tab-side"
+                role="tab"
+                aria-selected="false"
+                data-view="side"
+                data-i18n="viewSide"
+              >
+                Samping
+              </button>
+              <button
+                type="button"
+                class="view-tab"
+                id="view-tab-back"
+                role="tab"
+                aria-selected="false"
+                data-view="back"
+                data-i18n="viewBack"
+              >
+                Belakang
+              </button>
+            </div>
+
+            <div class="mascot-canvas" id="mascot-canvas">
+              <img
+                id="mascot-stage-img"
+                src="./asset/via-nee-turnaround-3-sisi.webp"
+                alt="Character sheet Via-nee tampak depan, samping, dan belakang"
+                class="mascot-stage-img is-sheet"
+              />
+            </div>
+
+            <div class="mascot-canvas-caption">
+              <strong id="mascot-view-label" data-i18n="viewAllCaption">Tampak Depan · Samping · Belakang</strong>
+              <span class="caption-tag">Character Sheet</span>
+            </div>
+          </div>
+
+          <!-- Right: Profile Sheet + Official Logo Easter Egg -->
+          <div class="mascot-info-col">
+            <div class="profile-card">
+              <div class="profile-header">
+                <span class="profile-badge" data-i18n="profileBadge">Maskot Resmi</span>
+                <h3 class="profile-name">Via-nee</h3>
+                <p class="profile-desc" data-i18n="profileDesc">
+                  Pemandu santai AzhyNime yang kadang usil dengan ekspresi smug, tapi paling jago
+                  ngajak ngobrol soal anime favoritmu.
+                </p>
+              </div>
+
+              <dl class="trait-list">
+                <div class="trait-item">
+                  <dt data-i18n="traitRoleLabel">Peran</dt>
+                  <dd data-i18n="traitRoleVal">Maskot &amp; Wajah AzhyNime</dd>
+                </div>
+                <div class="trait-item">
+                  <dt data-i18n="traitHairLabel">Rambut</dt>
+                  <dd data-i18n="traitHairVal">Ponytail tinggi hitam charcoal</dd>
+                </div>
+                <div class="trait-item">
+                  <dt data-i18n="traitEyesLabel">Mata</dt>
+                  <dd data-i18n="traitEyesVal">Merah crimson (aksen pita senada)</dd>
+                </div>
+                <div class="trait-item">
+                  <dt data-i18n="traitOutfitLabel">Outfit</dt>
+                  <dd data-i18n="traitOutfitVal">Kemeja putih, pita merah, cardigan gelap oversized</dd>
+                </div>
+              </dl>
+
+              <!-- Brand Color Swatches derived from Via-nee & Logo -->
+              <div class="swatch-row" aria-label="Palet warna AzhyNime">
+                <span class="swatch-label" data-i18n="paletteLabel">Palet Kami:</span>
+                <span class="swatch" style="--c:#2B8FFF" title="Sky Blue #2B8FFF"></span>
+                <span class="swatch" style="--c:#DFF0FF" title="Soft Sky #DFF0FF"></span>
+                <span class="swatch" style="--c:#23262E" title="Charcoal #23262E"></span>
+                <span class="swatch" style="--c:#D63A48" title="Crimson Ribbon #D63A48"></span>
+                <span class="swatch swatch-light" style="--c:#FFFFFF" title="Paper White #FFFFFF"></span>
+              </div>
+            </div>
+
+            <!-- Interactive Logo Card showcasing the adorable mini Via-nee sliding on AN monogram -->
+            <div class="logo-story-card">
+              <div class="logo-preview-box">
+                <img
+                  id="logo-story-img"
+                  src="./asset/logo-azhynime.webp"
+                  alt="Logo AzhyNime dengan mini Via-nee bermain perosotan di huruf diagonal"
+                  class="logo-story-img"
+                />
+              </div>
+              <div class="logo-story-copy">
+                <span class="easter-tag" data-i18n="easterTag">Detail Rahasia Logo</span>
+                <h3 data-i18n="logoStoryTitle">Perosotan Monogram AN</h3>
+                <p id="logo-story-text" data-i18n="logoStoryText">
+                  Coba perhatikan garis tengah logo AzhyNime: ada Via-nee versi mini yang lagi
+                  meluncur main perosotan!
+                </p>
+                <button
+                  type="button"
+                  class="btn-sticker btn-sky btn-sm"
+                  id="logo-zoom-btn"
+                  aria-pressed="false"
+                >
+                  <span id="logo-zoom-label" data-i18n="zoomInBtn">Perbesar Mini Via-nee</span>
+                  <span aria-hidden="true">🔍</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== SHORTS SHOWCASE SECTION ========== -->
+    <section class="shorts-section" id="shorts" aria-labelledby="shorts-heading">
+      <!-- Wavy transition top -->
+      <div class="section-top-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 52" preserveAspectRatio="none">
+          <path d="M0,26 Q180,0 360,26 T720,26 T1080,26 T1440,26 L1440,52 L0,52 Z" fill="#EAF5FF" />
+          <path d="M0,26 Q180,0 360,26 T720,26 T1080,26 T1440,26" fill="none" stroke="#23262E" stroke-width="3" />
+        </svg>
+      </div>
+
+      <div class="shorts-bg">
+        <div class="container">
+          <div class="shorts-head reveal">
+            <div class="section-heading-wrap">
+              <h2 class="script-heading" id="shorts-heading" data-i18n="shortsTitle">Konten Terbaru</h2>
+              <svg class="heading-wave" viewBox="0 0 260 20" aria-hidden="true">
+                <path d="M6 12Q30 2 54 12T102 12T150 12T198 12T254 12" fill="none" stroke="#23262E" stroke-width="5.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <div class="latest-count-pill" id="latest-count-pill" aria-live="polite">
+              <span class="lc-dot" aria-hidden="true"></span>
+              <span id="latest-count-text" data-i18n="latestCountDefault">Maks. 10 Terbaru</span>
+            </div>
+          </div>
+
+          <!-- Grid murni foto sampul (maks. 10 terbaru via GitHub API + cache + fallback lokal) -->
+          <div class="shorts-grid" id="shorts-grid" data-cols="3" aria-live="polite"></div>
+
+          <div class="shorts-cta-row reveal">
+            <a
+              href="https://www.youtube.com/@AzhyNime/shorts"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-sticker btn-red"
+              id="btn-all-shorts"
+              data-platform-link="youtubeShorts"
+            >
+              <span data-i18n="ctaMoreShorts">Lihat 46+ Shorts Lainnya di YouTube</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wavy transition bottom -->
+      <div class="section-bottom-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 52" preserveAspectRatio="none">
+          <path d="M0,26 Q180,52 360,26 T720,26 T1080,26 T1440,26 L1440,0 L0,0 Z" fill="#EAF5FF" />
+          <path d="M0,26 Q180,52 360,26 T720,26 T1080,26 T1440,26" fill="none" stroke="#23262E" stroke-width="3" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ========== SOCIAL PLATFORMS HUB (YT, IG, FB, TT, SV) ========== -->
+    <section class="social-section" id="sosmed" aria-labelledby="social-heading">
+      <div class="container">
+        <div class="section-heading-wrap center reveal">
+          <h2 class="script-heading" id="social-heading" data-i18n="socialTitle">Ngumpul Bareng</h2>
+          <svg class="heading-wave" viewBox="0 0 260 20" aria-hidden="true">
+            <path d="M6 12Q30 2 54 12T102 12T150 12T198 12T254 12" fill="none" stroke="#55ADFF" stroke-width="7" stroke-linecap="round"/>
+          </svg>
+          <p class="section-lead" data-i18n="socialLead">
+            AzhyNime hadir di lima platform video pendek. Pilih tempat nongkrong favoritmu dan jangan lupa follow!
+          </p>
+        </div>
+
+        <div class="platforms-grid reveal" id="platforms-grid">
+          <!-- YouTube -->
+          <a
+            href="https://www.youtube.com/@AzhyNime"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="platform-card plat-yt"
+            id="card-youtube"
+            data-platform-link="youtube"
+          >
+            <div class="plat-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/>
+              </svg>
+            </div>
+            <div class="plat-body">
+              <span class="plat-abbr">YT</span>
+              <h3>YouTube</h3>
+              <p class="plat-handle">@AzhyNime</p>
+              <span class="plat-meta" data-i18n="ytMeta">145 subscriber · 46 video</span>
+            </div>
+            <span class="plat-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- Instagram -->
+          <a
+            href="#sosmed"
+            class="platform-card plat-ig"
+            id="card-instagram"
+            data-platform-link="instagram"
+          >
+            <div class="plat-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+            <div class="plat-body">
+              <span class="plat-abbr">IG</span>
+              <h3>Instagram</h3>
+              <p class="plat-handle">@AzhyNime</p>
+              <span class="plat-meta" data-i18n="igMeta">Reels anime santai</span>
+            </div>
+            <span class="plat-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- Facebook -->
+          <a
+            href="#sosmed"
+            class="platform-card plat-fb"
+            id="card-facebook"
+            data-platform-link="facebook"
+          >
+            <div class="plat-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                <path d="M14 9h3V5.5h-3C10.9 5.5 9 7.4 9 10.5V12H6.5v3.5H9V22h3.8v-6.5h3l.5-3.5h-3.5v-1.2c0-1 .5-1.8 1.2-1.8Z"/>
+              </svg>
+            </div>
+            <div class="plat-body">
+              <span class="plat-abbr">FB</span>
+              <h3>Facebook</h3>
+              <p class="plat-handle">AzhyNime</p>
+              <span class="plat-meta" data-i18n="fbMeta">Reels &amp; obrolan komunitas</span>
+            </div>
+            <span class="plat-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- TikTok -->
+          <a
+            href="#sosmed"
+            class="platform-card plat-tt"
+            id="card-tiktok"
+            data-platform-link="tiktok"
+          >
+            <div class="plat-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor">
+                <path d="M16.6 2h-3.1v13.2a2.7 2.7 0 1 1-1.9-2.6V9.4a5.8 5.8 0 1 0 5 5.8V8.5a7.2 7.2 0 0 0 4.2 1.3V6.7A4.2 4.2 0 0 1 16.6 2Z"/>
+              </svg>
+            </div>
+            <div class="plat-body">
+              <span class="plat-abbr">TT</span>
+              <h3>TikTok</h3>
+              <p class="plat-handle">@AzhyNime</p>
+              <span class="plat-meta" data-i18n="ttMeta">Klip pendek tiap bahasan</span>
+            </div>
+            <span class="plat-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <!-- SV -->
+          <a
+            href="#sosmed"
+            class="platform-card plat-sv"
+            id="card-sv"
+            data-platform-link="sv"
+          >
+            <div class="plat-icon-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="6 4 20 12 6 20 6 4" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="plat-body">
+              <span class="plat-abbr">SV</span>
+              <h3>SV</h3>
+              <p class="plat-handle">@AzhyNime</p>
+              <span class="plat-meta" data-i18n="svMeta">Video pendek harian</span>
+            </div>
+            <span class="plat-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <!-- Subtle banner CTA with Via-nee sky visual -->
+        <div class="cta-banner reveal">
+          <div class="cta-banner-copy">
+            <span class="cta-eyebrow" data-i18n="bannerEyebrow">Hyyy, yuk gabung!</span>
+            <h3 data-i18n="bannerTitle">Punya Rekomendasi Anime buat Dibahas Via-nee?</h3>
+            <p data-i18n="bannerText">
+              Mampir ke kolom komentar YouTube atau sosmed AzhyNime buat titip judul anime yang
+              pengen dibahas singkat berikutnya.
+            </p>
+            <div class="cta-banner-actions">
+              <a
+                href="https://www.youtube.com/@AzhyNime"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-sticker btn-white"
+                data-platform-link="youtube"
+              >
+                <span data-i18n="bannerBtn">Kunjungi Channel</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+          <div class="cta-banner-art">
+            <img src="./asset/via-nee-banner-langit.webp" alt="Via-nee di bawah langit biru AzhyNime" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./asset/logo-azhynime.webp" alt="Logo AzhyNime" width="48" height="48" />
+        <div>
+          <strong>AzhyNime</strong>
+          <p data-i18n="footerTag">Bahas anime singkat &amp; santai, bareng Via-nee.</p>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="#top" data-i18n="navTop">BERANDA</a>
+        <a href="#tentang" data-i18n="drawerIntro">Tentang</a>
+        <a href="#maskot" data-i18n="footerMascot">Via-nee</a>
+        <a href="#shorts" data-i18n="navShorts">SHORTS</a>
+        <a href="#sosmed" data-i18n="navSocial">SOSMED</a>
+      </div>
+
+      <p class="footer-copy">© <span id="footer-year">2026</span> AzhyNime · @AzhyNime</p>
+    </div>
+  </footer>
+
+  <!-- ================= SCROLL TOP STICKER BUTTON (echoing reference) ================= -->
+  <button
+    type="button"
+    class="scroll-top-btn"
+    id="scroll-top-btn"
+    aria-label="Kembali ke atas"
+  >
+    <span class="st-label">SCROLL TOP</span>
+    <span class="st-circle" aria-hidden="true">↑</span>
+  </button>
+
+  <!-- ================= CLEAN COVER LIGHTBOX ================= -->
+  <div class="modal-backdrop" id="short-modal" hidden role="dialog" aria-modal="true" aria-label="Pratinjau foto sampul">
+    <div class="modal-card modal-card-clean">
+      <button type="button" class="modal-close" id="modal-close-btn" aria-label="Tutup pratinjau">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+      <div class="modal-thumb-wrap modal-thumb-clean">
+        <img id="modal-img" src="./asset/konten/006.webp" alt="Foto sampul konten AzhyNime" />
+      </div>
+      <a
+        id="modal-yt-link"
+        href="https://www.youtube.com/@AzhyNime/shorts"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-sticker btn-red modal-cta-clean"
+      >
+        <span data-i18n="modalCta">Buka Shorts di YouTube</span>
+        <span>↗</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Toast for placeholder social links not yet configured -->
+  <div class="toast-notice" id="toast-notice" role="status" aria-live="polite" hidden></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

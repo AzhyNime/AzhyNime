@@ -1,0 +1,773 @@
+/**
+ * ============================================================================
+ * KONFIGURASI AZHYNIME (GANTI LINK & DATA DI SINI SEBELUM UPLOAD KE GITHUB)
+ * ============================================================================
+ */
+const SITE_CONFIG = {
+  channelHandle: "@AzhyNime",
+  youtubeSubscribers: "145",
+  youtubeVideos: "46",
+
+  // Ganti "" dengan link asli akun masing-masing platform
+  links: {
+    youtube: "https://www.youtube.com/@AzhyNime",
+    youtubeShorts: "https://www.youtube.com/@AzhyNime/shorts",
+    instagram: "", // contoh: "https://www.instagram.com/azhynime"
+    facebook: "",  // contoh: "https://www.facebook.com/azhynime"
+    tiktok: "",    // contoh: "https://www.tiktok.com/@azhynime"
+    sv: "",        // isi dengan link akun SV AzhyNime
+  },
+
+  /**
+   * ALGORITMA AUTO-DETECT SAMPUL TERBARU (GitHub REST API + JS Murni)
+   * ----------------------------------------------------------------
+   * Cara pakai:
+   * 1. Upload foto sampul baru ke folder `asset/konten/` di repository GitHub
+   *    dengan nama berurutan (contoh: 007.webp, 008.webp, ..., 011.webp)
+   *    ATAU format tanggal (contoh: 2027-01-01.webp, 2027-01-02.webp).
+   * 2. Jika `githubOwner` & `githubRepo` dikosongkan, skrip otomatis mendeteksi
+   *    keduanya dari URL *.github.io saat sudah online di GitHub Pages!
+   *    Kalau pakai custom domain, cukup isi manual `githubOwner` & `githubRepo`.
+   * 3. JavaScript akan mengurutkan dari angka/nama terbesar ke terkecil lalu
+   *    mengambil maksimal `maxDisplay` (10) sampul terbaru. Begitu upload ke-11,
+   *    sampul ke-1 otomatis tergeser keluar dari tampilan.
+   */
+  contentGallery: {
+    githubOwner: "",              // opsional, contoh: "azhynime"
+    githubRepo: "",               // opsional, contoh: "azhynime-web"
+    branch: "main",
+    folderPath: "asset/konten",
+    maxDisplay: 10,               // maksimal foto sampul terbaru yang tampil
+    cacheMinutes: 15,             // cache localStorage agar hemat limit GitHub API (60 req/jam)
+
+    // Fallback lokal saat dibuka offline / sebelum di-push / jika API GitHub sedang limit
+    fallbackFiles: [
+      "001.webp",
+      "002.webp",
+      "003.webp",
+      "004.webp",
+      "005.webp",
+      "006.webp",
+    ],
+  },
+};
+
+/* ============================================================================
+ * DATA KEY VISUAL TABLET & MASKOT TURNAROUND
+ * ============================================================================ */
+const KEY_VISUALS = [
+  {
+    src: "./asset/via-nee-wink.webp",
+    alt: "Via-nee, maskot AzhyNime, sedang tersenyum dan mengedipkan mata",
+    sticker: "key visual 01",
+    labelId: "Wink Mode",
+    labelEn: "Wink Mode",
+    isLogo: false,
+  },
+  {
+    src: "./asset/via-nee-santai.webp",
+    alt: "Via-nee dengan senyum santai dan latar bokeh biru langit",
+    sticker: "key visual 02",
+    labelId: "Santai Mode",
+    labelEn: "Chill Mode",
+    isLogo: false,
+  },
+  {
+    src: "./asset/via-nee-banner-langit.webp",
+    alt: "Banner langit biru AzhyNime dengan Via-nee ekspresi smug",
+    sticker: "key visual 03",
+    labelId: "Banner Langit",
+    labelEn: "Sky Banner",
+    isLogo: false,
+  },
+  {
+    src: "./asset/logo-azhynime.webp",
+    alt: "Logo lingkaran resmi AzhyNime dengan mini Via-nee bermain perosotan",
+    sticker: "official logo",
+    labelId: "Logo & Mini Via-nee",
+    labelEn: "Logo & Mini Via-nee",
+    isLogo: true,
+  },
+];
+
+const MASCOT_VIEWS = {
+  all: {
+    src: "./asset/via-nee-turnaround-3-sisi.webp",
+    alt: "Character sheet Via-nee tampak depan, samping, dan belakang",
+    captionId: "Tampak Depan · Samping · Belakang",
+    captionEn: "Front · Side · Back View",
+  },
+  front: {
+    src: "./asset/via-nee-tampak-depan.webp",
+    alt: "Via-nee tampak depan full body",
+    captionId: "Tampak Depan — Full Body",
+    captionEn: "Front View — Full Body",
+  },
+  side: {
+    src: "./asset/via-nee-tampak-samping.webp",
+    alt: "Via-nee tampak samping full body",
+    captionId: "Tampak Samping — Full Body",
+    captionEn: "Side View — Full Body",
+  },
+  back: {
+    src: "./asset/via-nee-tampak-belakang.webp",
+    alt: "Via-nee tampak belakang full body",
+    captionId: "Tampak Belakang — Full Body",
+    captionEn: "Back View — Full Body",
+  },
+};
+
+/* ============================================================================
+ * KAMUS BAHASA (ID / EN) — Terinspirasi dari toggle bahasa di referensi
+ * ============================================================================ */
+const I18N = {
+  id: {
+    navTop: "BERANDA",
+    navShorts: "SHORTS",
+    navSocial: "SOSMED",
+    drawerHome: "Beranda",
+    drawerIntro: "Tentang AzhyNime",
+    drawerMascot: "Maskot & Logo (Via-nee)",
+    drawerShorts: "Konten Terbaru",
+    drawerSocial: "Platform Sosmed",
+    drawerNote: "Hadir di YouTube, Instagram, Facebook, TikTok, dan SV.",
+    ctaYoutube: "Tonton di YouTube",
+    heroMascotTag: "bersama Via-nee",
+    heroTagline: "BAHAS ANIME SINGKAT & SANTAI!",
+    heroSub: "Kadang juga serius dikit — hadir lewat video pendek di 5 platform favoritmu.",
+    statSubs: "Subscriber YT",
+    statVideos: "Video Shorts",
+    statPlatforms: "Platform",
+    ctaExplore: "Jelajahi Shorts",
+    availableAt: "Ada di:",
+    introTitle: "Introduction",
+    introBody:
+      'Hyyy, ngumpul sini yook! <a href="#sosmed" class="inline-chip chip-blue">AzhyNime ›</a> adalah channel video pendek yang ngebahas dunia anime secara singkat, santai, dan kadang serius dikit. Mulai dari momen karakter kocak, kapal rom-com yang akhirnya berlayar, sampai fakta unik yang bikin mikir dua kali—semuanya dikemas ringkas bareng <a href="#maskot" class="inline-chip chip-red">Via-nee ›</a>, maskot resmi kami. Setiap episode <a href="#shorts" class="inline-chip chip-dark">Shorts ›</a> bisa kamu nikmati di YouTube, Instagram, Facebook, TikTok, dan SV!',
+    hl1: "Bahasan singkat & mudah dicerna",
+    hl2: "Gaya santai, humor & sedikit serius",
+    hl3: "Rutin tayang lintas 5 platform",
+    mascotTitle: "Via-nee & Logo",
+    mascotLead:
+      "Kenali karakter maskot resmi AzhyNime dari berbagai sisi, plus detail tersembunyi di dalam logo kami.",
+    viewAll: "3 Sisi",
+    viewFront: "Depan",
+    viewSide: "Samping",
+    viewBack: "Belakang",
+    profileBadge: "Maskot Resmi",
+    profileDesc:
+      "Pemandu santai AzhyNime yang kadang usil dengan ekspresi smug, tapi paling jago ngajak ngobrol soal anime favoritmu.",
+    traitRoleLabel: "Peran",
+    traitRoleVal: "Maskot & Wajah AzhyNime",
+    traitHairLabel: "Rambut",
+    traitHairVal: "Ponytail tinggi hitam charcoal",
+    traitEyesLabel: "Mata",
+    traitEyesVal: "Merah crimson (aksen pita senada)",
+    traitOutfitLabel: "Outfit",
+    traitOutfitVal: "Kemeja putih, pita merah, cardigan gelap oversized",
+    paletteLabel: "Palet Kami:",
+    easterTag: "Detail Rahasia Logo",
+    logoStoryTitle: "Perosotan Monogram AN",
+    logoStoryText:
+      "Coba perhatikan garis tengah logo AzhyNime: ada Via-nee versi mini yang lagi meluncur main perosotan!",
+    zoomInBtn: "Perbesar Mini Via-nee",
+    zoomOutBtn: "Kembali ke Logo Penuh",
+    shortsTitle: "Konten Terbaru",
+    latestCountDefault: "Maks. 10 Terbaru",
+    latestCountLabel: (n, max) => `${n} / ${max} Sampul Terbaru`,
+    coverAlt: (idx) => `Sampul konten terbaru AzhyNime #${idx}`,
+    ctaMoreShorts: "Lihat 46+ Shorts Lainnya di YouTube",
+    socialTitle: "Ngumpul Bareng",
+    socialLead:
+      "AzhyNime hadir di lima platform video pendek. Pilih tempat nongkrong favoritmu dan jangan lupa follow!",
+    ytMeta: "145 subscriber · 46 video",
+    igMeta: "Reels anime santai",
+    fbMeta: "Reels & obrolan komunitas",
+    ttMeta: "Klip pendek tiap bahasan",
+    svMeta: "Video pendek harian",
+    bannerEyebrow: "Hyyy, yuk gabung!",
+    bannerTitle: "Punya Rekomendasi Anime buat Dibahas Via-nee?",
+    bannerText:
+      "Mampir ke kolom komentar YouTube atau sosmed AzhyNime buat titip judul anime yang pengen dibahas singkat berikutnya.",
+    bannerBtn: "Kunjungi Channel",
+    footerTag: "Bahas anime singkat & santai, bareng Via-nee.",
+    footerMascot: "Via-nee",
+    modalCta: "Buka Shorts di YouTube",
+    linkUnset: (name) =>
+      `Link ${name} belum diisi. Silakan masukkan URL asli di file script.js sebelum upload ke GitHub Pages.`,
+  },
+  en: {
+    navTop: "TOP",
+    navShorts: "SHORTS",
+    navSocial: "SOCIALS",
+    drawerHome: "Home",
+    drawerIntro: "About AzhyNime",
+    drawerMascot: "Mascot & Logo (Via-nee)",
+    drawerShorts: "Latest Covers",
+    drawerSocial: "Social Platforms",
+    drawerNote: "Available on YouTube, Instagram, Facebook, TikTok, and SV.",
+    ctaYoutube: "Watch on YouTube",
+    heroMascotTag: "with Via-nee",
+    heroTagline: "QUICK & CHILL ANIME TALKS!",
+    heroSub: "With a little serious twist — served as bite-sized shorts across 5 platforms.",
+    statSubs: "YT Subscribers",
+    statVideos: "Short Videos",
+    statPlatforms: "Platforms",
+    ctaExplore: "Explore Shorts",
+    availableAt: "Find us on:",
+    introTitle: "Introduction",
+    introBody:
+      'Heyy, come hang out! <a href="#sosmed" class="inline-chip chip-blue">AzhyNime ›</a> is a short-video channel covering anime in a quick, casual, and occasionally serious way. From hilarious character moments and rom-com ships setting sail to intriguing trivia—everything is hosted by <a href="#maskot" class="inline-chip chip-red">Via-nee ›</a>, our official mascot. Catch every <a href="#shorts" class="inline-chip chip-dark">Shorts ›</a> episode on YouTube, Instagram, Facebook, TikTok, and SV!',
+    hl1: "Quick & easy-to-digest topics",
+    hl2: "Casual, witty & slightly serious tone",
+    hl3: "Active across 5 short-video platforms",
+    mascotTitle: "Via-nee & Logo",
+    mascotLead:
+      "Meet AzhyNime's official mascot from every angle, plus a tiny secret hidden inside our logo.",
+    viewAll: "3 Views",
+    viewFront: "Front",
+    viewSide: "Side",
+    viewBack: "Back",
+    profileBadge: "Official Mascot",
+    profileDesc:
+      "AzhyNime's laid-back host with a playful smug grin, always ready to chat about your favorite anime.",
+    traitRoleLabel: "Role",
+    traitRoleVal: "Mascot & Face of AzhyNime",
+    traitHairLabel: "Hair",
+    traitHairVal: "High charcoal-black ponytail",
+    traitEyesLabel: "Eyes",
+    traitEyesVal: "Crimson red (matches her ribbon)",
+    traitOutfitLabel: "Outfit",
+    traitOutfitVal: "White shirt, crimson ribbon, oversized dark cardigan",
+    paletteLabel: "Our Palette:",
+    easterTag: "Hidden Logo Detail",
+    logoStoryTitle: "AN Monogram Slide",
+    logoStoryText:
+      "Look closely at the middle stroke of AzhyNime's logo: a tiny Via-nee is sliding down it like a playground slide!",
+    zoomInBtn: "Zoom Mini Via-nee",
+    zoomOutBtn: "Back to Full Logo",
+    shortsTitle: "Latest Covers",
+    latestCountDefault: "Top 10 Latest",
+    latestCountLabel: (n, max) => `${n} / ${max} Latest Covers`,
+    coverAlt: (idx) => `AzhyNime latest content cover #${idx}`,
+    ctaMoreShorts: "Watch 46+ More Shorts on YouTube",
+    socialTitle: "Hang Out With Us",
+    socialLead:
+      "AzhyNime posts across five short-video platforms. Pick your favorite spot and hit follow!",
+    ytMeta: "145 subscribers · 46 videos",
+    igMeta: "Chill anime Reels",
+    fbMeta: "Reels & community chat",
+    ttMeta: "Quick bite-sized clips",
+    svMeta: "Daily short videos",
+    bannerEyebrow: "Heyy, join us!",
+    bannerTitle: "Got an Anime Pick for Via-nee to Cover?",
+    bannerText:
+      "Drop by the comments on YouTube or our socials to suggest the next anime for a quick breakdown.",
+    bannerBtn: "Visit Channel",
+    footerTag: "Quick & chill anime talks, with Via-nee.",
+    footerMascot: "Via-nee",
+    modalCta: "Open Short on YouTube",
+    linkUnset: (name) =>
+      `${name} link is not set yet. Add the real URL inside script.js before deploying to GitHub Pages.`,
+  },
+};
+
+/* ============================================================================
+ * STATE & INITIALIZATION
+ * ============================================================================ */
+let currentLang = "id";
+let currentKvIndex = 0;
+let currentMascotView = "all";
+let currentCoverFiles = [];
+let logoZoomed = false;
+let toastTimer = null;
+
+const IMAGE_EXT_REGEX = /\.(webp|png|jpe?g|gif|avif)$/i;
+
+document.addEventListener("DOMContentLoaded", () => {
+  applySiteConfig();
+  initLanguageSwitcher();
+  initDrawer();
+  initKeyVisualSwitcher();
+  initMascotViewer();
+  initLogoZoom();
+  initLatestCoversGallery();
+  initScrollTopAndNavSpy();
+  initRevealObserver();
+  initModal();
+});
+
+/* Apply links & basic stats from SITE_CONFIG */
+function applySiteConfig() {
+  const subsEl = document.getElementById("stat-subs");
+  const vidsEl = document.getElementById("stat-videos");
+  if (subsEl) subsEl.textContent = SITE_CONFIG.youtubeSubscribers;
+  if (vidsEl) vidsEl.textContent = SITE_CONFIG.youtubeVideos;
+
+  const yearEl = document.getElementById("footer-year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  const labels = {
+    youtube: "YouTube",
+    youtubeShorts: "YouTube Shorts",
+    instagram: "Instagram",
+    facebook: "Facebook",
+    tiktok: "TikTok",
+    sv: "SV",
+  };
+
+  document.querySelectorAll("[data-platform-link]").forEach((anchor) => {
+    const key = anchor.dataset.platformLink;
+    const url = SITE_CONFIG.links[key];
+    if (url && url.trim() !== "") {
+      anchor.href = url;
+      anchor.target = "_blank";
+      anchor.rel = "noopener noreferrer";
+    } else {
+      anchor.href = "#sosmed";
+      anchor.removeAttribute("target");
+      anchor.addEventListener("click", (e) => {
+        e.preventDefault();
+        showToast(I18N[currentLang].linkUnset(labels[key] || key));
+      });
+    }
+  });
+}
+
+function showToast(message) {
+  const toast = document.getElementById("toast-notice");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+  }, 3600);
+}
+
+/* Language Toggle (ID / EN) */
+function initLanguageSwitcher() {
+  const buttons = document.querySelectorAll(".lang-btn");
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const lang = btn.dataset.lang;
+      if (lang === currentLang || !I18N[lang]) return;
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      buttons.forEach((b) => {
+        const active = b.dataset.lang === lang;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+
+      updateTranslations();
+    });
+  });
+}
+
+function updateTranslations() {
+  const dict = I18N[currentLang];
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.dataset.i18n;
+    if (dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    const key = el.dataset.i18nHtml;
+    if (dict[key]) el.innerHTML = dict[key];
+  });
+
+  // Refresh dynamic labels
+  const kv = KEY_VISUALS[currentKvIndex];
+  const kvLabel = document.getElementById("kv-label-text");
+  if (kvLabel && kv) kvLabel.textContent = currentLang === "id" ? kv.labelId : kv.labelEn;
+
+  const mv = MASCOT_VIEWS[currentMascotView];
+  const mvLabel = document.getElementById("mascot-view-label");
+  if (mvLabel && mv) mvLabel.textContent = currentLang === "id" ? mv.captionId : mv.captionEn;
+
+  const zoomLabel = document.getElementById("logo-zoom-label");
+  if (zoomLabel) zoomLabel.textContent = logoZoomed ? dict.zoomOutBtn : dict.zoomInBtn;
+
+  renderLatestCovers(currentCoverFiles);
+}
+
+/* Slide-out Drawer */
+function initDrawer() {
+  const toggleBtn = document.getElementById("menu-toggle-btn");
+  const closeBtn = document.getElementById("drawer-close-btn");
+  const drawer = document.getElementById("nav-drawer");
+  const backdrop = document.getElementById("drawer-backdrop");
+  if (!toggleBtn || !drawer || !backdrop) return;
+
+  const openDrawer = () => {
+    backdrop.hidden = false;
+    drawer.classList.add("is-open");
+    drawer.setAttribute("aria-hidden", "false");
+    toggleBtn.setAttribute("aria-expanded", "true");
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeDrawer = () => {
+    drawer.classList.remove("is-open");
+    drawer.setAttribute("aria-hidden", "true");
+    toggleBtn.setAttribute("aria-expanded", "false");
+    backdrop.hidden = true;
+    document.body.style.overflow = "";
+  };
+
+  toggleBtn.addEventListener("click", openDrawer);
+  closeBtn?.addEventListener("click", closeDrawer);
+  backdrop.addEventListener("click", closeDrawer);
+  drawer.querySelectorAll("[data-drawer-link]").forEach((link) => {
+    link.addEventListener("click", closeDrawer);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+      closeDrawer();
+    }
+  });
+}
+
+/* Hero Tablet Key Visual Switcher */
+function initKeyVisualSwitcher() {
+  const img = document.getElementById("key-visual-img");
+  const sticker = document.getElementById("kv-sticker-text");
+  const overlayLabel = document.getElementById("kv-label-text");
+  const thumbs = document.querySelectorAll(".kv-thumb");
+  if (!img || !thumbs.length) return;
+
+  thumbs.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.dataset.kvIndex);
+      const item = KEY_VISUALS[idx];
+      if (!item || idx === currentKvIndex) return;
+      currentKvIndex = idx;
+
+      thumbs.forEach((b) => {
+        const active = Number(b.dataset.kvIndex) === idx;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+
+      img.classList.add("is-switching");
+      setTimeout(() => {
+        img.src = item.src;
+        img.alt = item.alt;
+        img.classList.toggle("is-logo-mode", item.isLogo);
+        if (sticker) sticker.textContent = item.sticker;
+        if (overlayLabel) {
+          overlayLabel.textContent = currentLang === "id" ? item.labelId : item.labelEn;
+        }
+        img.classList.remove("is-switching");
+      }, 160);
+    });
+  });
+}
+
+/* Mascot Turnaround Viewer */
+function initMascotViewer() {
+  const img = document.getElementById("mascot-stage-img");
+  const label = document.getElementById("mascot-view-label");
+  const tabs = document.querySelectorAll(".view-tab");
+  if (!img || !tabs.length) return;
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const view = tab.dataset.view;
+      const data = MASCOT_VIEWS[view];
+      if (!data || view === currentMascotView) return;
+      currentMascotView = view;
+
+      tabs.forEach((t) => {
+        const active = t.dataset.view === view;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+
+      img.classList.add("is-switching");
+      setTimeout(() => {
+        img.src = data.src;
+        img.alt = data.alt;
+        if (label) {
+          label.textContent = currentLang === "id" ? data.captionId : data.captionEn;
+        }
+        img.classList.remove("is-switching");
+      }, 140);
+    });
+  });
+}
+
+/* Logo Easter Egg Zoom Toggle */
+function initLogoZoom() {
+  const btn = document.getElementById("logo-zoom-btn");
+  const img = document.getElementById("logo-story-img");
+  const label = document.getElementById("logo-zoom-label");
+  if (!btn || !img) return;
+
+  btn.addEventListener("click", () => {
+    logoZoomed = !logoZoomed;
+    btn.setAttribute("aria-pressed", String(logoZoomed));
+    img.classList.toggle("is-zoomed", logoZoomed);
+    img.src = logoZoomed
+      ? "./asset/logo-detail-mini-vianee-perosotan.webp"
+      : "./asset/logo-azhynime.webp";
+    img.alt = logoZoomed
+      ? "Zoom mini Via-nee yang sedang bermain perosotan di garis diagonal logo AzhyNime"
+      : "Logo AzhyNime dengan mini Via-nee bermain perosotan di huruf diagonal";
+    if (label) {
+      label.textContent = logoZoomed
+        ? I18N[currentLang].zoomOutBtn
+        : I18N[currentLang].zoomInBtn;
+    }
+  });
+}
+
+/* ============================================================================
+ * GALERI SAMPUL TERBARU (OPSI A: GitHub REST API + Natural Sort + Max 10)
+ * ============================================================================ */
+function resolveGitHubRepo() {
+  const cfg = SITE_CONFIG.contentGallery;
+  if (cfg.githubOwner && cfg.githubRepo) {
+    return { owner: cfg.githubOwner.trim(), repo: cfg.githubRepo.trim() };
+  }
+
+  // Otomatis deteksi jika web berjalan di *.github.io (tanpa perlu edit config!)
+  const host = window.location.hostname;
+  if (host.endsWith(".github.io")) {
+    const owner = host.replace(/\.github\.io$/i, "");
+    const firstSegment = window.location.pathname.split("/").filter(Boolean)[0];
+    const repo = firstSegment || `${owner}.github.io`;
+    return { owner, repo };
+  }
+
+  return null;
+}
+
+/**
+ * Mengurutkan nama file dari terbaru -> terlama secara natural:
+ * 011.webp > 010.webp > 002.webp > 001.webp (atau 2027-01-02.webp > 2026-12-31.webp)
+ * lalu memotong maksimal `maxDisplay` (default 10) file teratas.
+ */
+function pickLatestFiles(filenames, maxDisplay) {
+  return [...filenames]
+    .filter((name) => IMAGE_EXT_REGEX.test(name))
+    .sort((a, b) => b.localeCompare(a, undefined, { numeric: true, sensitivity: "base" }))
+    .slice(0, maxDisplay);
+}
+
+function readGalleryCache(cacheKey, cacheMinutes) {
+  try {
+    const raw = localStorage.getItem(cacheKey);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.files)) return null;
+    const maxAgeMs = cacheMinutes * 60 * 1000;
+    if (Date.now() - parsed.savedAt > maxAgeMs) return null;
+    return parsed.files;
+  } catch {
+    return null;
+  }
+}
+
+function writeGalleryCache(cacheKey, files) {
+  try {
+    localStorage.setItem(cacheKey, JSON.stringify({ savedAt: Date.now(), files }));
+  } catch {
+    // Abaikan jika browser memblokir localStorage
+  }
+}
+
+async function initLatestCoversGallery() {
+  const cfg = SITE_CONFIG.contentGallery;
+  const maxDisplay = cfg.maxDisplay || 10;
+
+  // Render fallback lokal terlebih dahulu agar tampilan langsung muncul tanpa jeda kosong
+  currentCoverFiles = pickLatestFiles(cfg.fallbackFiles || [], maxDisplay);
+  renderLatestCovers(currentCoverFiles);
+
+  const repoInfo = resolveGitHubRepo();
+  if (!repoInfo) return;
+
+  const cacheKey = `azhynime_covers_${repoInfo.owner}_${repoInfo.repo}_${cfg.branch}_${cfg.folderPath}`;
+  const cached = readGalleryCache(cacheKey, cfg.cacheMinutes || 15);
+  if (cached && cached.length > 0) {
+    currentCoverFiles = pickLatestFiles(cached, maxDisplay);
+    renderLatestCovers(currentCoverFiles);
+    return;
+  }
+
+  const encodedPath = cfg.folderPath
+    .split("/")
+    .map((part) => encodeURIComponent(part))
+    .join("/");
+  const apiUrl = `https://api.github.com/repos/${encodeURIComponent(repoInfo.owner)}/${encodeURIComponent(repoInfo.repo)}/contents/${encodedPath}?ref=${encodeURIComponent(cfg.branch)}`;
+
+  try {
+    const res = await fetch(apiUrl, {
+      headers: { Accept: "application/vnd.github+json" },
+    });
+    if (!res.ok) return;
+
+    const entries = await res.json();
+    if (!Array.isArray(entries)) return;
+
+    const imageNames = entries
+      .filter((entry) => entry && entry.type === "file" && IMAGE_EXT_REGEX.test(entry.name))
+      .map((entry) => entry.name);
+
+    const latest = pickLatestFiles(imageNames, maxDisplay);
+    if (latest.length > 0) {
+      writeGalleryCache(cacheKey, latest);
+      currentCoverFiles = latest;
+      renderLatestCovers(currentCoverFiles);
+    }
+  } catch {
+    // Jika offline atau GitHub API kena rate limit, tetap pakai fallback lokal / cache
+  }
+}
+
+function chooseGridCols(count) {
+  if (count >= 9) return "5"; // 9–10 item -> 5×2 super rapi
+  if (count >= 7) return "4"; // 7–8 item -> 4×2 rapi
+  return "3";                 // 1–6 item -> 3×2 rapi
+}
+
+function renderLatestCovers(files) {
+  const grid = document.getElementById("shorts-grid");
+  const countText = document.getElementById("latest-count-text");
+  if (!grid) return;
+
+  const cfg = SITE_CONFIG.contentGallery;
+  const maxDisplay = cfg.maxDisplay || 10;
+  const dict = I18N[currentLang];
+  const baseFolder = cfg.folderPath.replace(/^\/+|\/+$/g, "");
+
+  grid.setAttribute("data-cols", chooseGridCols(files.length));
+  if (countText) {
+    countText.textContent = dict.latestCountLabel(files.length, maxDisplay);
+  }
+
+  grid.innerHTML = files
+    .map((filename, index) => {
+      const src = `./${baseFolder}/${encodeURIComponent(filename)}`;
+      const alt = dict.coverAlt(index + 1);
+      return `
+        <button
+          type="button"
+          class="short-card"
+          data-cover-src="${src}"
+          data-cover-alt="${alt}"
+          aria-label="${alt}"
+        >
+          <div class="short-thumb">
+            <img src="${src}" alt="${alt}" />
+          </div>
+        </button>
+      `;
+    })
+    .join("");
+
+  grid.querySelectorAll(".short-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      openCoverModal(card.dataset.coverSrc, card.dataset.coverAlt);
+    });
+  });
+}
+
+/* Clean Cover Lightbox Modal */
+function initModal() {
+  const modal = document.getElementById("short-modal");
+  const closeBtn = document.getElementById("modal-close-btn");
+  if (!modal) return;
+
+  const closeModal = () => {
+    modal.hidden = true;
+    document.body.style.overflow = "";
+  };
+
+  closeBtn?.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) closeModal();
+  });
+}
+
+function openCoverModal(src, alt) {
+  const modal = document.getElementById("short-modal");
+  const img = document.getElementById("modal-img");
+  const link = document.getElementById("modal-yt-link");
+  if (!modal) return;
+
+  if (img) {
+    img.src = src;
+    img.alt = alt || "Foto sampul konten AzhyNime";
+  }
+  if (link) link.href = SITE_CONFIG.links.youtubeShorts;
+
+  modal.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+/* Scroll Top Sticker Button & Active Nav Highlight */
+function initScrollTopAndNavSpy() {
+  const scrollBtn = document.getElementById("scroll-top-btn");
+  const navTop = document.getElementById("nav-top");
+  const navShorts = document.getElementById("nav-shorts");
+  const navSocial = document.getElementById("nav-social");
+  const shortsEl = document.getElementById("shorts");
+  const socialEl = document.getElementById("sosmed");
+
+  const updateScroll = () => {
+    const y = window.scrollY;
+    if (scrollBtn) scrollBtn.classList.toggle("is-visible", y > 420);
+
+    if (navTop && navShorts && navSocial && shortsEl && socialEl) {
+      const socialTop = socialEl.offsetTop - 220;
+      const shortsTop = shortsEl.offsetTop - 220;
+      navTop.classList.remove("is-active");
+      navShorts.classList.remove("is-active");
+      navSocial.classList.remove("is-active");
+
+      if (y >= socialTop) {
+        navSocial.classList.add("is-active");
+      } else if (y >= shortsTop) {
+        navShorts.classList.add("is-active");
+      } else {
+        navTop.classList.add("is-active");
+      }
+    }
+  };
+
+  scrollBtn?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  updateScroll();
+}
+
+/* Subtle Scroll Reveal */
+function initRevealObserver() {
+  const targets = document.querySelectorAll(".reveal");
+  if (!targets.length || !("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("is-revealed"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+}
