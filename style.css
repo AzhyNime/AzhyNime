@@ -319,7 +319,9 @@ section[id] {
   position: fixed;
   top: 12px;
   right: 12px;
-  bottom: 12px;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
   width: min(340px, calc(100vw - 24px));
   z-index: 100;
   background: var(--paper);
@@ -2444,6 +2446,17 @@ button.tablet-home-btn:active { background: var(--sky-300); transform: scale(0.8
 
 
 
+/* Copyright selalu di baris paling bawah, di tengah */
+.site-footer { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
+
+.footer-copy {
+  flex-basis: 100%;
+  align-self: stretch;
+  padding-top: 1rem;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
 @media (max-width: 640px) {
-  .site-footer { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
+  .footer-copy { flex-basis: auto; }
 }
