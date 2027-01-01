@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="darkreader-lock" />
   <title>AzhyNime — Bahas Anime &amp; Rekomendasi Anime Bareng Via-nee</title>
   <meta
     name="description"
@@ -58,21 +60,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Kalam:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Kalam:wght@700&family=Lilita+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="./style.css?v=6" />
+  <link rel="stylesheet" href="./style.css?v=7" />
 </head>
 <body>
   <!-- ================= LAYAR LOADING ================= -->
   <div class="loader" id="loader" role="status" aria-live="polite">
-    <div class="loader-card">
+    <div class="loader-box">
       <img class="loader-logo" src="./asset/azhynime-logo.webp" alt="" />
       <p class="loader-title">Azhy<span class="title-nime">Nime</span></p>
-      <p class="loader-cap">Tunggu bentar yaa~</p>
+      <strong class="loader-percent" id="loader-percent">0%</strong>
       <div class="loader-track"><div class="loader-fill" id="loader-fill"></div></div>
-      <p class="loader-text">Via-nee lagi siap-siap… <strong id="loader-percent">0%</strong></p>
+      <p class="loader-text" id="loader-text">Bentar, Via-nee lagi siap-siap…</p>
     </div>
   </div>
   <noscript><style>.loader { display: none; }</style></noscript>
@@ -109,6 +111,11 @@
         }
       } catch (e) {}
       root.classList.add("is-loading");
+      try {
+        if (localStorage.getItem("azhynime_lang") === "en") {
+          document.getElementById("loader-text").textContent = "Hold on, Via-nee is getting ready…";
+        }
+      } catch (e) {}
 
       function finish() {
         if (finished) return;
@@ -903,6 +910,6 @@
   <!-- Toast for placeholder social links not yet configured -->
   <div class="toast-notice" id="toast-notice" role="status" aria-live="polite" hidden></div>
 
-  <script src="./script.js?v=6"></script>
+  <script src="./script.js?v=7"></script>
 </body>
 </html>

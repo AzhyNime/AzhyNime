@@ -539,7 +539,7 @@ function initSnapshot() {
       busy = false;
     }, 1800);
 
-    if (count % 6 === 0) showToast(SNAP_SECRETS[currentLang][nextSecretIndex()]);
+    if (count % 4 === 0) showToast(SNAP_SECRETS[currentLang][nextSecretIndex()]);
   });
 }
 

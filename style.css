@@ -8,6 +8,9 @@
    ========================================================================== */
 
 :root {
+  /* Kunci tema terang */
+  color-scheme: only light;
+
   /* Core Brand Tokens */
   --sky-50: #f3f9ff;
   --sky-100: #e5f3ff;
@@ -44,6 +47,7 @@
   /* Typography */
   --font-display: "Fredoka", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-script: "Kalam", cursive;
+  --font-brand: "Lilita One", "Fredoka", system-ui, sans-serif;
   --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
   /* Motion */
@@ -59,6 +63,7 @@
 }
 
 html {
+  background-color: #ffffff;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
@@ -716,9 +721,9 @@ section[id] {
 
 .hero-title {
   margin: 0.15rem 0 0;
-  font-family: var(--font-display);
+  font-family: var(--font-brand);
   font-size: clamp(3.1rem, 6.2vw, 4.9rem);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1;
   letter-spacing: -0.025em;
   color: var(--ink);
@@ -2174,62 +2179,73 @@ html.is-loading body {
   pointer-events: none;
 }
 
-.loader-card {
-  width: min(100%, 340px);
-  padding: 1.8rem 1.4rem;
+.loader-box {
+  width: min(100%, 300px);
   text-align: center;
-  background: var(--white);
-  border: var(--stroke);
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lg);
 }
 
 .loader-logo {
-  width: 104px;
-  height: 104px;
+  width: 96px;
+  height: 96px;
   margin: 0 auto;
+  background: var(--white);
+  border-radius: 50%;
   animation: loader-bob 1.2s ease-in-out infinite;
 }
 
 .loader-title {
-  margin: 0.7rem 0 0;
-  font-family: var(--font-display);
+  margin: 0.4rem 0 1.4rem;
+  font-family: var(--font-brand);
   font-size: 2.3rem;
-  font-weight: 700;
+  font-weight: 400;
+  line-height: 1.2;
   color: var(--ink);
 }
 
-.loader-cap {
-  display: inline-block;
-  margin: 0.2rem 0 1.1rem;
-  padding: 0.1rem 0.8rem;
-  font-family: var(--font-script);
-  font-weight: 700;
-  color: var(--white);
-  background: var(--crimson-500);
-  border: var(--stroke-sm);
-  border-radius: var(--radius-pill);
-  transform: rotate(-2deg);
+.loader-percent {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
 }
 
 .loader-track {
-  height: 18px;
-  overflow: hidden;
+  width: 80%;
+  height: 14px;
+  margin: 0 auto;
+  background: var(--white);
   border: var(--stroke-sm);
   border-radius: var(--radius-pill);
 }
 
 .loader-fill {
+  position: relative;
   width: 0;
   height: 100%;
   background: var(--sky-500);
+  border-radius: var(--radius-pill);
   transition: width 0.25s ease;
 }
 
+/* Pesawat kertas penanda progres */
+.loader-fill::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -15px;
+  width: 30px;
+  height: 25px;
+  transform: translateY(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-3 -3 38 32'%3E%3Cpath d='M32 13 0 0l8 13-8 13z' fill='%23fff' stroke='%2323262e' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M8 13h24' stroke='%2323262e' stroke-width='2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 .loader-text {
-  margin: 0.7rem 0 0;
-  font-size: 0.85rem;
-  color: var(--ink-soft);
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
 }
 
 @keyframes loader-bob {
@@ -2427,3 +2443,7 @@ button.tablet-home-btn:active { background: var(--sky-300); transform: scale(0.8
 }
 
 
+
+@media (max-width: 640px) {
+  .site-footer { padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px)); }
+}
