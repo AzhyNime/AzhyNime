@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./asset/via-nee-chibi-tired.webp" alt="Via-nee lagi rebahan" width="300">
+<img src="./asset/via-nee-chibi-tired.gif" alt="Via-nee lagi rebahan" width="300">
 
 # halo, aku Via-nee!
 
