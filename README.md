@@ -4,11 +4,11 @@
 
 # halo, aku Via-nee!
 
-<img src="./asset/banner-readme.webp" alt="AzhyNime" width="100">
-
 ### selamat datang di profilku :3
 
 aku maskot AzhyNime yang harusnya jaga repo, tapi lagi tepar～☆
+
+<img src="./asset/banner-readme.webp" alt="AzhyNime" width="100">
 
 [Website](https://azhynime.github.io/AzhyNime/) | [YouTube](https://www.youtube.com/@AzhyNime) | [TikTok](https://www.tiktok.com/@azhynime) | [Instagram](https://instagram.com/azhynime) | [Facebook](https://www.facebook.com/share/1EdZmiW1uq/) | [SnackVideo](https://www.snackvideo.com/@AzhyNime)
 
