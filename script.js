@@ -318,13 +318,99 @@ document.addEventListener("DOMContentLoaded", () => {
   initShare();
   initHideHeader();
   initSnapshot();
+  initPaperPlane();
 });
 
 /* Easter egg: tombol bulat tablet memotret Via-nee */
-const SNAP_SECRET = {
-  id: "Ehh, dipotretin terus nih? 😳",
-  en: "Hey, still taking pictures of me? 😳",
+const SNAP_SECRETS = {
+  id: [
+    "Ehh, kenapa dipotretin terus nih? 😳",
+    "Udahan dong, hmmph😠",
+    "Hayoo, fotonya mau buat apa tuu? 👀",
+    "Belum siap woy! Ulang, ulang!😡",
+    "Memori HP kamu aman kan? 😏",
+    "Kalo udah puas motret, tonton Shorts-nya juga dong 🤗",
+    "Hmm… 🤭",
+    "Senyumku udah pegel nih, serius. 🫠",
+    "Oke, ini foto eksklusif. Jangan disebar, hehe 😁",
+  ],
+  en: [
+    "Ehh, why do you keep taking pictures of me? 😳",
+    "Stop it already, hmmph😠",
+    "Heyy, what are those photos for? 👀",
+    "I wasn't ready! Again, again!😡",
+    "Is your phone storage okay? 😏",
+    "Done snapping? Go watch the Shorts too 🤗",
+    "Hmm… 🤭",
+    "My face is getting sore from smiling, seriously. 🫠",
+    "Okay, this one's exclusive. Don't share it, hehe 😁",
+  ],
 };
+const SNAP_BAG_KEY = "azhynime_snap_bag";
+let snapBag = { queue: [], last: -1 };
+
+/* Seperti kocok kartu: semua pesan muncul dulu, baru dikocok ulang */
+function nextSecretIndex() {
+  const total = SNAP_SECRETS.id.length;
+  try {
+    const saved = JSON.parse(localStorage.getItem(SNAP_BAG_KEY));
+    if (saved && Array.isArray(saved.queue)) snapBag = saved;
+  } catch { /* penyimpanan diblokir: pakai memori */ }
+
+  if (!snapBag.queue.length) {
+    const queue = Array.from({ length: total }, (_, i) => i);
+    for (let i = total - 1; i > 0; i -= 1) {
+      const k = Math.floor(Math.random() * (i + 1));
+      [queue[i], queue[k]] = [queue[k], queue[i]];
+    }
+    // Pesan terakhir putaran lalu tidak boleh langsung muncul lagi
+    if (queue[0] === snapBag.last) queue.push(queue.shift());
+    snapBag.queue = queue;
+  }
+
+  snapBag.last = snapBag.queue.shift();
+  try { localStorage.setItem(SNAP_BAG_KEY, JSON.stringify(snapBag)); } catch { /* abaikan */ }
+  return snapBag.last;
+}
+
+/* Easter egg: pesawat kertas di banner langit */
+function initPaperPlane() {
+  const art = document.getElementById("sky-art");
+  if (!art) return;
+  let busy = false;
+  const fly = () => {
+    if (busy || !art.animate) return;
+    busy = true;
+    const { width, height } = art.getBoundingClientRect();
+    [0, 1, 2].forEach((i) => {
+      const plane = document.createElement("span");
+      plane.className = "paper-plane";
+      plane.innerHTML = '<svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 14 46 2 30 30 22 20Z" fill="#fff"/><path d="M22 20 46 2 14 17Z" fill="#cfe6ff"/></svg>';
+      art.appendChild(plane);
+      const y = height * (0.65 - i * 0.18);
+      const size = 1 - i * 0.22;
+      plane.animate(
+        [
+          { transform: `translate(-60px, ${y}px) scale(${size}) rotate(6deg)` },
+          { transform: `translate(${width * 0.5}px, ${y - height * 0.22}px) scale(${size}) rotate(-10deg)`, offset: 0.5 },
+          { transform: `translate(${width + 40}px, ${y - height * 0.3}px) scale(${size}) rotate(4deg)` },
+        ],
+        { duration: 1600, delay: i * 220, easing: "ease-in-out", fill: "both" }
+      );
+    });
+    setTimeout(() => {
+      art.querySelectorAll(".paper-plane").forEach((p) => p.remove());
+      busy = false;
+    }, 2100);
+  };
+  art.addEventListener("click", fly);
+  art.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      fly();
+    }
+  });
+}
 
 function initSnapshot() {
   const btn = document.getElementById("snap-btn");
@@ -361,7 +447,7 @@ function initSnapshot() {
       busy = false;
     }, 1800);
 
-    if (count % 5 === 0) showToast(SNAP_SECRET[currentLang]);
+    if (count % 6 === 0) showToast(SNAP_SECRETS[currentLang][nextSecretIndex()]);
   });
 }
 

@@ -2363,3 +2363,39 @@ button.tablet-home-btn:active { background: var(--sky-300); transform: scale(0.8
   button.tablet-home-btn { animation: none; }
   .snap-flash { display: none; }
 }
+
+/* Desktop: card logo di kiri, tepat di bawah card karakter */
+@media (min-width: 900px) {
+  .mascot-grid { grid-template-rows: auto 1fr; }
+  .mascot-grid > .mascot-info-col { grid-column: 2; grid-row: 1 / span 2; }
+  .mascot-grid > .logo-story-card { grid-column: 1; grid-row: 2; align-self: start; }
+}
+
+/* Card sosmed: baris yang tidak penuh selalu di tengah */
+.platforms-grid {
+  --cols: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.platforms-grid > .platform-card {
+  width: calc((100% - (var(--cols) - 1) * 1.15rem) / var(--cols) - 0.5px);
+  min-width: 0;
+}
+@media (min-width: 520px) { .platforms-grid { --cols: 2; } }
+@media (min-width: 760px) { .platforms-grid { --cols: 3; } }
+@media (min-width: 940px) { .platforms-grid { --cols: 5; } }
+
+/* Ruang supaya tombol SCROLL TOP tidak menutupi footer */
+.site-footer { padding-bottom: 5.5rem; }
+
+/* Pesawat kertas */
+.cta-banner-art { position: relative; cursor: pointer; }
+.paper-plane {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 48px;
+  pointer-events: none;
+  filter: drop-shadow(2px 3px 0 rgba(35, 38, 46, 0.35));
+}
