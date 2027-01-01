@@ -2426,12 +2426,4 @@ button.tablet-home-btn:active { background: var(--sky-300); transform: scale(0.8
   transition: opacity 0.8s ease;
 }
 
-.sky-flight.is-fading { opacity: 0; }
 
-.sky-trail {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.8);
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-dasharray: 7 8;
-}

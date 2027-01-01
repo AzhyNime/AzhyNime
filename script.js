@@ -392,25 +392,46 @@ function initPaperPlane() {
     const svg = make("svg", { class: "sky-flight", viewBox: `0 0 ${w} ${h}`, "aria-hidden": "true" });
     art.insertBefore(svg, art.querySelector(".sky-character"));
 
-    // y: ketinggian awal, tengah, akhir (bagian dari tinggi banner)
+    const defs = make("defs", {});
+    const gradient = (id, stops, attrs) => {
+      const g = make("linearGradient", { id, ...attrs });
+      stops.forEach(([offset, color, opacity = 1]) =>
+        g.appendChild(make("stop", { offset, "stop-color": color, "stop-opacity": opacity }))
+      );
+      defs.appendChild(g);
+      return g;
+    };
+    // Warna sisi bawah pesawat: dekat terang, jauh teduh, lipatan tengah paling gelap
+    gradient("pp-near", [[0, "#ffffff"], [1, "#c9d9f2"]], { x1: 0, y1: 0, x2: 1, y2: 1 });
+    gradient("pp-far", [[0, "#eef4ff"], [1, "#a9bfe4"]], { x1: 0, y1: 0, x2: 1, y2: 0 });
+    gradient("pp-keel", [[0, "#dbe6fa"], [1, "#6f89ba"]], { x1: 0, y1: 0, x2: 1, y2: 1 });
+    svg.appendChild(defs);
+
+    // y: ketinggian awal, tengah, akhir (bagian dari tinggi banner). Makin ke kiri makin naik
+    const scale = Math.min(1.15, Math.max(0.75, w / 420));
     const planes = [
-      { y: [0.34, 0.06, 0.2], size: 1, delay: 0 },
-      { y: [0.62, 0.34, 0.42], size: 0.7, delay: 350 },
-    ].map((cfg) => {
-      const trail = make("polyline", { class: "sky-trail" });
+      { y: [0.44, 0.45, 0.07], size: 0.95 * scale, delay: 0 },
+      { y: [0.64, 0.65, 0.32], size: 0.62 * scale, delay: 380 },
+    ].map((cfg, i) => {
+      const fade = gradient(`pp-trail-${i}`, [[0, "#ffffff", 0.95], [0.55, "#ffffff", 0.55], [1, "#ffffff", 0]], {
+        gradientUnits: "userSpaceOnUse",
+      });
+      const trail = make("path", { fill: `url(#pp-trail-${i})` });
       const plane = make("g", { visibility: "hidden" });
       plane.append(
-        make("path", { d: "M46 16 2 2 16 30 24 20Z", fill: "#fff" }),
-        make("path", { d: "M24 20 2 2 32 18Z", fill: "#cfe6ff" })
+        make("path", { d: "M0 24 78 0 58 23Z", fill: "url(#pp-far)" }),
+        make("path", { d: "M0 24 58 23 70 50Z", fill: "url(#pp-near)" }),
+        make("path", { d: "M0 24 58 23 52 35Z", fill: "url(#pp-keel)" }),
+        make("path", { d: "M0 24 58 23", stroke: "#ffffff", "stroke-width": 1.2, fill: "none" })
       );
       svg.append(trail, plane);
-      return { ...cfg, trail, plane, points: [] };
+      return { ...cfg, trail, fade, plane };
     });
 
     // Lintasan lengkung (kurva Bezier kuadratik) dari kanan ke kiri
     const pointAt = (p, t) => {
       const u = 1 - t;
-      const xs = [w + 40, w * 0.5, -60];
+      const xs = [w + 60, w * 0.5, -70];
       const ys = p.y.map((v) => v * h);
       return {
         x: u * u * xs[0] + 2 * u * t * xs[1] + t * t * xs[2],
@@ -418,34 +439,58 @@ function initPaperPlane() {
       };
     };
 
-    const DURATION = 2000;
+    /* Jejak mulus: tebal di dekat pesawat, meruncing dan memudar di belakang */
+    const drawTrail = (p, head) => {
+      const tail = Math.max(0, head - 0.6);
+      if (head <= tail) return;
+      const upper = [];
+      const lower = [];
+      for (let i = 0; i <= 30; i += 1) {
+        const k = i / 30;
+        const t = tail + (head - tail) * k;
+        const a = pointAt(p, t);
+        const b = pointAt(p, t + 0.01);
+        const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+        const half = (0.3 + 3.4 * k) * p.size;
+        const nx = (-(b.y - a.y) / len) * half;
+        const ny = ((b.x - a.x) / len) * half;
+        upper.push(`${(a.x + nx).toFixed(1)} ${(a.y + ny).toFixed(1)}`);
+        lower.unshift(`${(a.x - nx).toFixed(1)} ${(a.y - ny).toFixed(1)}`);
+      }
+      p.trail.setAttribute("d", `M${upper.concat(lower).join("L")}Z`);
+      const from = pointAt(p, head);
+      const to = pointAt(p, Math.max(0, head - 0.6));
+      Object.entries({ x1: from.x, y1: from.y, x2: Math.max(to.x, from.x + 1), y2: to.y }).forEach(
+        ([key, value]) => p.fade.setAttribute(key, value)
+      );
+    };
+
+    const DURATION = 2200;
     const start = performance.now();
     const frame = (now) => {
       let running = false;
       planes.forEach((p) => {
-        const t = Math.min(1, (now - start - p.delay) / DURATION);
-        if (t < 1) running = true;
+        const t = (now - start - p.delay) / DURATION;
+        // Setelah pesawat keluar, jejaknya tetap menyusul sampai habis
+        if (t < 1.5) running = true;
         if (t < 0) return;
         const pos = pointAt(p, t);
         const next = pointAt(p, t + 0.01);
-        const angle = (Math.atan2(next.y - pos.y, next.x - pos.x) * 180) / Math.PI - 214;
+        const angle = (Math.atan2(next.y - pos.y, next.x - pos.x) * 180) / Math.PI - 180;
+        const size = p.size * (0.75 + 0.35 * Math.min(1, t)); // makin dekat makin besar
         p.plane.setAttribute("visibility", "visible");
         p.plane.setAttribute(
           "transform",
-          `translate(${pos.x} ${pos.y}) rotate(${angle}) scale(${p.size}) translate(-24 -17)`
+          `translate(${pos.x} ${pos.y}) rotate(${angle}) scale(${size}) translate(-36 -24)`
         );
-        p.points.push(`${pos.x.toFixed(1)},${pos.y.toFixed(1)}`);
-        p.trail.setAttribute("points", p.points.join(" "));
+        drawTrail(p, t - (20 * size) / (w + 130));
       });
       if (running) {
         requestAnimationFrame(frame);
         return;
       }
-      svg.classList.add("is-fading");
-      setTimeout(() => {
-        svg.remove();
-        busy = false;
-      }, 900);
+      svg.remove();
+      busy = false;
     };
     requestAnimationFrame(frame);
   };
