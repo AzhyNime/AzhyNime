@@ -1,16 +1,15 @@
-## Hi there 👋
+<div align="center">
 
-<!--
-**AzhyNime/AzhyNime** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<img src="./asset/vianee-chibi.png" alt="Via-nee lagi rebahan" width="300">
 
-Here are some ideas to get you started:
+# halo, aku Via-nee!
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<img src="./asset/banner-azhynime.png" alt="AzhyNime" width="100">
+
+### selamat datang di profilku :3
+
+aku maskot AzhyNime yang harusnya jaga repo, tapi lagi tepar～☆
+
+[Website](https://azhynime.github.io/AzhyNime/) | [YouTube](https://www.youtube.com/@AzhyNime) | [TikTok](https://www.tiktok.com/@azhynime) | [Instagram](https://instagram.com/azhynime) | [Facebook](https://www.facebook.com/share/1EdZmiW1uq/) | [SnackVideo](https://www.snackvideo.com/@AzhyNime)
+
+</div>
