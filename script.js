@@ -489,6 +489,13 @@ function initPaperPlane() {
 
 /* Card pesan Via-nee */
 let snapCardTimer = null;
+let snapCardShownAt = 0;
+
+function hideSnapCard() {
+  clearTimeout(snapCardTimer);
+  document.getElementById("snap-card")?.classList.remove("is-shown");
+  document.getElementById("snap-backdrop")?.classList.remove("is-shown");
+}
 
 function showSnapCard(secret) {
   let card = document.getElementById("snap-card");
@@ -500,16 +507,28 @@ function showSnapCard(secret) {
       '<img class="snap-card-img" alt="" width="84" height="84">' +
       '<div class="snap-card-body" role="status"><strong class="snap-card-name">Via-nee</strong><p></p></div>' +
       '<button type="button" class="snap-card-close">✕</button>';
-    card.querySelector("button").addEventListener("click", () => card.classList.remove("is-shown"));
-    document.body.appendChild(card);
+    card.querySelector("button").addEventListener("click", hideSnapCard);
+    const backdrop = document.createElement("div");
+    backdrop.id = "snap-backdrop";
+    backdrop.className = "snap-backdrop";
+    // Jeda singkat supaya ketukan beruntun tidak langsung menutup card
+    backdrop.addEventListener("click", () => {
+      if (Date.now() - snapCardShownAt > 500) hideSnapCard();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") hideSnapCard();
+    });
+    document.body.append(backdrop, card);
     card.getBoundingClientRect(); // supaya animasi pertama ikut jalan
   }
   card.querySelector("img").src = `./asset/via-nee-small${secret.img}.webp`;
   card.querySelector("p").textContent = secret[currentLang];
   card.querySelector("button").setAttribute("aria-label", currentLang === "id" ? "Tutup" : "Close");
   card.classList.add("is-shown");
+  document.getElementById("snap-backdrop").classList.add("is-shown");
+  snapCardShownAt = Date.now();
   clearTimeout(snapCardTimer);
-  snapCardTimer = setTimeout(() => card.classList.remove("is-shown"), 4000);
+  snapCardTimer = setTimeout(hideSnapCard, 5000);
 }
 
 function initSnapshot() {
