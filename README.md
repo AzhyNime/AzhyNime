@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="./asset/vianee-chibi.png" alt="Via-nee lagi rebahan" width="300">
+<img src="./asset/via-nee-chibi-tired.webp" alt="Via-nee lagi rebahan" width="300">
 
 # halo, aku Via-nee!
 
-<img src="./asset/banner-azhynime.png" alt="AzhyNime" width="100">
+<img src="./asset/banner-readme.webp" alt="AzhyNime" width="100">
 
 ### selamat datang di profilku :3
 
