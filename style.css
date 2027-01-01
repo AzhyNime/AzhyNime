@@ -2270,3 +2270,28 @@ html.is-loading body {
 a[data-platform-link="saweria"] {
   margin: 0.6rem 0 0 0.4rem;
 }
+
+/* Navbar sembunyi saat scroll ke bawah */
+.site-header { transition: transform 0.3s ease; }
+.site-header.is-hidden:not(:focus-within) { transform: translateY(-130%); }
+
+/* Efek sihir saat ganti bahasa */
+.magic-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.magic-star {
+  position: absolute;
+  line-height: 1;
+  text-shadow: 0 0 2px #23262e, 0 0 8px currentColor;
+}
+
+.share-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.6rem;
+}

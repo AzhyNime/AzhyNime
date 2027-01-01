@@ -62,7 +62,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=2" />
 </head>
 <body>
   <!-- ================= LAYAR LOADING ================= -->
@@ -101,11 +101,18 @@
       var percent = document.getElementById("loader-percent");
       var loaded = 0;
       var finished = false;
+      try {
+        if (sessionStorage.getItem("azhynime_loaded")) {
+          loader.remove();
+          return;
+        }
+      } catch (e) {}
       root.classList.add("is-loading");
 
       function finish() {
         if (finished) return;
         finished = true;
+        try { sessionStorage.setItem("azhynime_loaded", "1"); } catch (e) {}
         root.classList.remove("is-loading");
         loader.classList.add("is-done");
         setTimeout(function () { loader.remove(); }, 450);
@@ -158,9 +165,9 @@
 
       <!-- Center quick nav pills -->
       <nav class="header-nav" aria-label="Navigasi utama">
-        <a href="#top" class="nav-pill is-active" id="nav-top" data-i18n="navTop">BERANDA</a>
+        <a href="#top" class="nav-pill is-active" id="nav-top" data-i18n="navTop">TOP</a>
         <a href="#shorts" class="nav-pill" id="nav-shorts" data-i18n="navShorts">SHORTS</a>
-        <a href="#sosmed" class="nav-pill" id="nav-social" data-i18n="navSocial">SOSMED</a>
+        <a href="#sosmed" class="nav-pill" id="nav-social" data-i18n="navSocial">SOCIALS</a>
       </nav>
 
       <!-- Chunky stamp menu button (AzhyNime badge style) -->
@@ -200,23 +207,23 @@
 
     <nav class="drawer-links">
       <a href="#top" class="drawer-link" data-drawer-link>
-        <span data-i18n="drawerHome">Beranda</span>
+        <span data-i18n="drawerHome">Top</span>
         <span class="drawer-arrow">›</span>
       </a>
       <a href="#tentang" class="drawer-link" data-drawer-link>
-        <span data-i18n="drawerIntro">Tentang AzhyNime</span>
+        <span data-i18n="drawerIntro">About AzhyNime</span>
         <span class="drawer-arrow">›</span>
       </a>
       <a href="#maskot" class="drawer-link" data-drawer-link>
-        <span data-i18n="drawerMascot">Maskot &amp; Logo (Via-nee)</span>
+        <span data-i18n="drawerMascot">Mascot &amp; Logo (Via-nee)</span>
         <span class="drawer-arrow">›</span>
       </a>
       <a href="#shorts" class="drawer-link" data-drawer-link>
-        <span data-i18n="drawerShorts">Konten Terbaru</span>
+        <span data-i18n="drawerShorts">Latest Content</span>
         <span class="drawer-arrow">›</span>
       </a>
       <a href="#sosmed" class="drawer-link" data-drawer-link>
-        <span data-i18n="drawerSocial">Platform Sosmed</span>
+        <span data-i18n="drawerSocial">Social Platforms</span>
         <span class="drawer-arrow">›</span>
       </a>
     </nav>
@@ -359,7 +366,7 @@
           <!-- Compact channel stats strip (real numbers from YouTube screenshot) -->
           <div class="hero-stats" aria-label="Statistik kanal YouTube AzhyNime">
             <div class="stat-chip">
-              <strong id="stat-views" data-i18n="statViewsValue">72rb+</strong>
+              <strong id="stat-views">72rb+</strong>
               <span data-i18n="statViews">Views YT</span>
             </div>
             <div class="stat-chip">
@@ -634,7 +641,7 @@
 
             <div class="latest-count-pill" id="latest-count-pill" aria-live="polite">
               <span class="lc-dot" aria-hidden="true"></span>
-              <span id="latest-count-text" data-i18n="latestCountDefault">Maks. 10 Terbaru</span>
+              <span id="latest-count-text">Maks. 10 Terbaru</span>
             </div>
           </div>
 
@@ -785,6 +792,13 @@
           </a>
         </div>
 
+        <div class="share-wrap">
+          <button type="button" class="btn-sticker btn-red" id="share-btn">
+            <span data-i18n="shareBtn">Bagikan AzhyNime</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+
         <!-- Subtle banner CTA with Via-nee sky visual -->
         <div class="cta-banner reveal">
           <div class="cta-banner-copy">
@@ -836,11 +850,11 @@
       </div>
 
       <div class="footer-links">
-        <a href="#top" data-i18n="navTop">BERANDA</a>
-        <a href="#tentang" data-i18n="drawerIntro">Tentang</a>
+        <a href="#top" data-i18n="navTop">TOP</a>
+        <a href="#tentang" data-i18n="drawerIntro">About AzhyNime</a>
         <a href="#maskot" data-i18n="footerMascot">Via-nee</a>
         <a href="#shorts" data-i18n="navShorts">SHORTS</a>
-        <a href="#sosmed" data-i18n="navSocial">SOSMED</a>
+        <a href="#sosmed" data-i18n="navSocial">SOCIALS</a>
       </div>
 
       <p class="footer-copy">© <span id="footer-year">2026</span> AzhyNime</p>
@@ -885,6 +899,6 @@
   <!-- Toast for placeholder social links not yet configured -->
   <div class="toast-notice" id="toast-notice" role="status" aria-live="polite" hidden></div>
 
-  <script src="./script.js"></script>
+  <script src="./script.js?v=2"></script>
 </body>
 </html>

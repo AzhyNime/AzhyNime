@@ -5,7 +5,8 @@
  */
 const SITE_CONFIG = {
   channelHandle: "@AzhyNime",
-  youtubeSubscribers: "145",
+  // Angka di section utama: cukup ubah di sini
+  youtubeViews: { id: "72rb+", en: "72K+" },
   youtubeVideos: "50+",
 
   // Ganti "" dengan link asli akun masing-masing platform
@@ -41,15 +42,6 @@ const SITE_CONFIG = {
     maxDisplay: 10,               // maksimal foto sampul terbaru yang tampil
     cacheMinutes: 15,             // cache localStorage agar hemat limit GitHub API (60 req/jam)
 
-    // Fallback lokal saat dibuka offline / sebelum di-push / jika API GitHub sedang limit
-    fallbackFiles: [
-      "001.webp",
-      "002.webp",
-      "003.webp",
-      "004.webp",
-      "005.webp",
-      "006.webp",
-    ],
   },
 };
 
@@ -121,7 +113,6 @@ const I18N = {
     ctaYoutube: "Tonton di YouTube",
     heroMascotTag: "sama Via-nee",
     heroCap: "Kadang Serius Dikit",
-    statViewsValue: "72rb+",
     heroTagline: "BAHAS ANIME SINGKAT & SANTAI!",
     heroSub: "Mulai dari sinopsis, momen menarik, sampai karakter favorit lu, mungkin....",
     statViews: "Views YT",
@@ -189,6 +180,8 @@ const I18N = {
       "Mampir ke kolom komentar YouTube atau sosmed lainnya AzhyNime, titip judul anime yang pengen dibahas buat konten selanjutnya.",
     bannerBtn: "Kunjungi Channel",
     donateBtn: "Donasi via Saweria",
+    shareBtn: "Bagikan AzhyNime",
+    shareCopied: "Link sudah disalin!",
     footerTag: "Bahas anime singkat & santai, bareng Via-nee.",
     footerMascot: "Via-nee",
     modalCta: "Buka Shorts di YouTube",
@@ -209,7 +202,6 @@ const I18N = {
     heroMascotTag: "with Via-nee",
     heroTagline: "QUICK & CHILL ANIME TALKS!",
     heroCap: "A Bit Serious Sometimes",
-    statViewsValue: "72K+",
     heroSub: "From synopses and fun moments to your favorite characters, maybe....",
     statViews: "YT Views",
     statVideos: "Short Videos",
@@ -276,6 +268,8 @@ const I18N = {
       "Drop by the comments on YouTube or AzhyNime’s other socials and suggest the anime you want covered in upcoming content.",
     bannerBtn: "Visit Channel",
     donateBtn: "Donate via Saweria",
+    shareBtn: "Share AzhyNime",
+    shareCopied: "Link copied!",
     footerTag: "Quick & chill anime talks, with Via-nee.",
     footerMascot: "Via-nee",
     modalCta: "Open Short on YouTube",
@@ -287,6 +281,20 @@ const I18N = {
 /* ============================================================================
  * STATE & INITIALIZATION
  * ============================================================================ */
+/* Navigasi selalu berbahasa Inggris di mode ID maupun EN */
+const NAV_TEXT = {
+  navTop: "TOP",
+  navShorts: "SHORTS",
+  navSocial: "SOCIALS",
+  drawerHome: "Top",
+  drawerIntro: "About AzhyNime",
+  drawerMascot: "Mascot & Logo (Via-nee)",
+  drawerShorts: "Latest Content",
+  drawerSocial: "Social Platforms",
+  footerMascot: "Via-nee",
+};
+Object.keys(I18N).forEach((lang) => Object.assign(I18N[lang], NAV_TEXT));
+
 let currentLang = "id";
 let currentKvIndex = 0;
 let currentMascotView = "front";
@@ -307,12 +315,52 @@ document.addEventListener("DOMContentLoaded", () => {
   initScrollTopAndNavSpy();
   initRevealObserver();
   initModal();
+  initShare();
+  initHideHeader();
 });
+
+function initShare() {
+  const btn = document.getElementById("share-btn");
+  if (!btn) return;
+  btn.addEventListener("click", async () => {
+    const url = document.querySelector('link[rel="canonical"]')?.href || window.location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "AzhyNime", url });
+      } else {
+        await navigator.clipboard.writeText(url);
+        showToast(I18N[currentLang].shareCopied);
+      }
+    } catch (err) {
+      if (err && err.name !== "AbortError") showToast(url);
+    }
+  });
+}
+
+/* Navbar sembunyi saat scroll ke bawah, muncul saat scroll ke atas */
+function initHideHeader() {
+  const header = document.getElementById("site-header");
+  if (!header) return;
+  let lastY = window.scrollY;
+  window.addEventListener(
+    "scroll",
+    () => {
+      const y = window.scrollY;
+      if (Math.abs(y - lastY) < 8) return;
+      header.classList.toggle("is-hidden", y > lastY && y > 120);
+      lastY = y;
+    },
+    { passive: true }
+  );
+}
 
 /* Apply links & basic stats from SITE_CONFIG */
 function applySiteConfig() {
   const vidsEl = document.getElementById("stat-videos");
   if (vidsEl) vidsEl.textContent = SITE_CONFIG.youtubeVideos;
+
+  const viewsEl = document.getElementById("stat-views");
+  if (viewsEl) viewsEl.textContent = SITE_CONFIG.youtubeViews[currentLang];
 
   const yearEl = document.getElementById("footer-year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -357,24 +405,103 @@ function showToast(message) {
 }
 
 /* Language Toggle (ID / EN) */
+const LANG_KEY = "azhynime_lang";
+let langBusy = false;
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang;
+  document.querySelectorAll(".lang-btn").forEach((b) => {
+    const active = b.dataset.lang === lang;
+    b.classList.toggle("is-active", active);
+    b.setAttribute("aria-pressed", String(active));
+  });
+  updateTranslations();
+}
+
+/* Kilau bintang yang memancar dari tombol bahasa */
+function castSparkles(origin) {
+  const box = origin.getBoundingClientRect();
+  const x = box.left + box.width / 2;
+  const y = box.top + box.height / 2;
+  const layer = document.createElement("div");
+  layer.className = "magic-layer";
+  layer.setAttribute("aria-hidden", "true");
+  document.body.appendChild(layer);
+
+  const colors = ["#2b8fff", "#d63a4a", "#ffffff", "#ffd54a"];
+  for (let i = 0; i < 28; i += 1) {
+    const star = document.createElement("span");
+    star.className = "magic-star";
+    star.textContent = i % 3 === 0 ? "✧" : "✦";
+    star.style.left = `${x}px`;
+    star.style.top = `${y}px`;
+    star.style.color = colors[i % colors.length];
+    star.style.fontSize = `${12 + Math.random() * 18}px`;
+    layer.appendChild(star);
+    const dx = Math.random() * window.innerWidth - x;
+    const dy = Math.random() * window.innerHeight * 0.85 - y;
+    star.animate(
+      [
+        { transform: "translate(-50%, -50%) scale(0.2)", opacity: 0 },
+        { opacity: 1, offset: 0.3 },
+        { transform: `translate(${dx}px, ${dy}px) scale(1.2) rotate(180deg)`, opacity: 0 },
+      ],
+      { duration: 380 + Math.random() * 120, easing: "cubic-bezier(0.2, 0.7, 0.3, 1)", fill: "both" }
+    );
+  }
+  setTimeout(() => layer.remove(), 520);
+}
+
+/* Total sekitar 0,5 detik: teks lama memudar, diganti, lalu muncul lagi */
+function switchWithMagic(lang, origin) {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !document.body.animate) {
+    applyLanguage(lang);
+    return;
+  }
+  langBusy = true;
+  castSparkles(origin);
+
+  const targets = [...document.querySelectorAll(
+    "[data-i18n], [data-i18n-html], #stat-views, #kv-sticker-text, #logo-zoom-label, #latest-count-text"
+  )].filter((el) => {
+    const r = el.getBoundingClientRect();
+    return r.bottom > 0 && r.top < window.innerHeight && !el.closest(".site-header");
+  });
+
+  const hidden = { opacity: 0, filter: "blur(5px)" };
+  const shown = { opacity: 1, filter: "blur(0px)" };
+  const out = targets.map((el) => el.animate([shown, hidden], { duration: 200, fill: "forwards" }));
+
+  setTimeout(() => {
+    applyLanguage(lang);
+    targets.forEach((el, i) => {
+      out[i].cancel();
+      const top = Math.max(0, el.getBoundingClientRect().top);
+      const delay = Math.min(80, (top / window.innerHeight) * 80);
+      el.animate([hidden, shown], { duration: 220, delay, fill: "backwards" });
+    });
+  }, 200);
+
+  setTimeout(() => {
+    langBusy = false;
+  }, 500);
+}
+
 function initLanguageSwitcher() {
-  const buttons = document.querySelectorAll(".lang-btn");
-  buttons.forEach((btn) => {
+  document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const lang = btn.dataset.lang;
-      if (lang === currentLang || !I18N[lang]) return;
-      currentLang = lang;
-      document.documentElement.lang = lang;
-
-      buttons.forEach((b) => {
-        const active = b.dataset.lang === lang;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", String(active));
-      });
-
-      updateTranslations();
+      if (langBusy || lang === currentLang || !I18N[lang]) return;
+      try { localStorage.setItem(LANG_KEY, lang); } catch { /* penyimpanan diblokir */ }
+      switchWithMagic(lang, btn);
     });
   });
+
+  let saved = null;
+  try { saved = localStorage.getItem(LANG_KEY); } catch { /* penyimpanan diblokir */ }
+  if (saved && I18N[saved] && saved !== currentLang) applyLanguage(saved);
 }
 
 function updateTranslations() {
@@ -389,6 +516,8 @@ function updateTranslations() {
   });
 
   // Refresh dynamic labels
+  const viewsEl = document.getElementById("stat-views");
+  if (viewsEl) viewsEl.textContent = SITE_CONFIG.youtubeViews[currentLang];
   const kv = KEY_VISUALS[currentKvIndex];
   const kvSticker = document.getElementById("kv-sticker-text");
   if (kvSticker && kv) kvSticker.textContent = stickerText(kv);
@@ -649,53 +778,71 @@ function writeGalleryCache(cacheKey, files) {
   }
 }
 
+function imageExists(url) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => resolve(true);
+    img.onerror = () => resolve(false);
+    img.src = url;
+  });
+}
+
+/* Cadangan kalau daftar dari GitHub tidak terbaca: cari 001.webp, 002.webp, dst. */
+async function probeLocalCovers(folder) {
+  const found = [];
+  for (let start = 1; start < 1000; start += 10) {
+    const names = Array.from({ length: 10 }, (_, i) => `${String(start + i).padStart(3, "0")}.webp`);
+    const ok = await Promise.all(names.map((n) => imageExists(`./${folder}/${n}`)));
+    const hits = names.filter((_, i) => ok[i]);
+    if (!hits.length) break;
+    found.push(...hits);
+  }
+  return found;
+}
+
+async function showCovers(names) {
+  const cfg = SITE_CONFIG.contentGallery;
+  const folder = cfg.folderPath.replace(/^\/+|\/+$/g, "");
+  const latest = pickLatestFiles(names, cfg.maxDisplay || 10);
+  const ok = await Promise.all(latest.map((n) => imageExists(`./${folder}/${encodeURIComponent(n)}`)));
+  const real = latest.filter((_, i) => ok[i]);
+  if (!real.length) return false;
+  currentCoverFiles = real;
+  renderLatestCovers(currentCoverFiles);
+  return true;
+}
+
 async function initLatestCoversGallery() {
   const cfg = SITE_CONFIG.contentGallery;
-  const maxDisplay = cfg.maxDisplay || 10;
-
-  // Render fallback lokal terlebih dahulu agar tampilan langsung muncul tanpa jeda kosong
-  currentCoverFiles = pickLatestFiles(cfg.fallbackFiles || [], maxDisplay);
-  renderLatestCovers(currentCoverFiles);
+  const folder = cfg.folderPath.replace(/^\/+|\/+$/g, "");
+  renderLatestCovers([]);
 
   const repoInfo = resolveGitHubRepo();
-  if (!repoInfo) return;
+  if (repoInfo) {
+    const cacheKey = `azhynime_covers_v2_${repoInfo.owner}_${repoInfo.repo}_${cfg.branch}_${cfg.folderPath}`;
+    const cached = readGalleryCache(cacheKey, cfg.cacheMinutes || 15);
+    if (cached && cached.length > 0 && (await showCovers(cached))) return;
 
-  const cacheKey = `azhynime_covers_${repoInfo.owner}_${repoInfo.repo}_${cfg.branch}_${cfg.folderPath}`;
-  const cached = readGalleryCache(cacheKey, cfg.cacheMinutes || 15);
-  if (cached && cached.length > 0) {
-    currentCoverFiles = pickLatestFiles(cached, maxDisplay);
-    renderLatestCovers(currentCoverFiles);
-    return;
-  }
-
-  const encodedPath = cfg.folderPath
-    .split("/")
-    .map((part) => encodeURIComponent(part))
-    .join("/");
-  const apiUrl = `https://api.github.com/repos/${encodeURIComponent(repoInfo.owner)}/${encodeURIComponent(repoInfo.repo)}/contents/${encodedPath}?ref=${encodeURIComponent(cfg.branch)}`;
-
-  try {
-    const res = await fetch(apiUrl, {
-      headers: { Accept: "application/vnd.github+json" },
-    });
-    if (!res.ok) return;
-
-    const entries = await res.json();
-    if (!Array.isArray(entries)) return;
-
-    const imageNames = entries
-      .filter((entry) => entry && entry.type === "file" && IMAGE_EXT_REGEX.test(entry.name))
-      .map((entry) => entry.name);
-
-    const latest = pickLatestFiles(imageNames, maxDisplay);
-    if (latest.length > 0) {
-      writeGalleryCache(cacheKey, latest);
-      currentCoverFiles = latest;
-      renderLatestCovers(currentCoverFiles);
+    const encodedPath = cfg.folderPath.split("/").map((part) => encodeURIComponent(part)).join("/");
+    const apiUrl = `https://api.github.com/repos/${encodeURIComponent(repoInfo.owner)}/${encodeURIComponent(repoInfo.repo)}/contents/${encodedPath}?ref=${encodeURIComponent(cfg.branch)}`;
+    try {
+      const res = await fetch(apiUrl, { headers: { Accept: "application/vnd.github+json" } });
+      const entries = res.ok ? await res.json() : null;
+      if (Array.isArray(entries)) {
+        const names = entries
+          .filter((e) => e && e.type === "file" && IMAGE_EXT_REGEX.test(e.name))
+          .map((e) => e.name);
+        if (await showCovers(names)) {
+          writeGalleryCache(cacheKey, currentCoverFiles);
+          return;
+        }
+      }
+    } catch {
+      // Offline atau GitHub API kena limit: lanjut cari file langsung
     }
-  } catch {
-    // Jika offline atau GitHub API kena rate limit, tetap pakai fallback lokal / cache
   }
+
+  await showCovers(await probeLocalCovers(folder));
 }
 
 function chooseGridCols(count) {
@@ -716,7 +863,8 @@ function renderLatestCovers(files) {
 
   grid.setAttribute("data-cols", chooseGridCols(files.length));
   if (countText) {
-    countText.textContent = dict.latestCountLabel(files.length, maxDisplay);
+    countText.textContent = dict.latestCountLabel(files.length);
+    countText.parentElement.style.display = files.length ? "" : "none";
   }
 
   grid.innerHTML = files
