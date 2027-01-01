@@ -317,7 +317,53 @@ document.addEventListener("DOMContentLoaded", () => {
   initModal();
   initShare();
   initHideHeader();
+  initSnapshot();
 });
+
+/* Easter egg: tombol bulat tablet memotret Via-nee */
+const SNAP_SECRET = {
+  id: "Ehh, dipotretin terus nih? 😳",
+  en: "Hey, still taking pictures of me? 😳",
+};
+
+function initSnapshot() {
+  const btn = document.getElementById("snap-btn");
+  const img = document.getElementById("key-visual-img");
+  const screen = img?.parentElement;
+  if (!btn || !screen) return;
+  let count = 0;
+  let busy = false;
+
+  btn.addEventListener("click", () => {
+    if (busy) return;
+    busy = true;
+    count += 1;
+    btn.classList.add("is-used");
+
+    const flash = document.createElement("div");
+    flash.className = "snap-flash";
+    screen.appendChild(flash);
+
+    const photo = document.createElement("figure");
+    photo.className = "snap-photo";
+    photo.setAttribute("aria-hidden", "true");
+    const shot = document.createElement("img");
+    shot.src = img.currentSrc || img.src;
+    shot.alt = "";
+    const caption = document.createElement("figcaption");
+    caption.textContent = "Via-nee ✦";
+    photo.append(shot, caption);
+    btn.parentElement.appendChild(photo);
+
+    setTimeout(() => flash.remove(), 350);
+    setTimeout(() => {
+      photo.remove();
+      busy = false;
+    }, 1800);
+
+    if (count % 5 === 0) showToast(SNAP_SECRET[currentLang]);
+  });
+}
 
 function initShare() {
   const btn = document.getElementById("share-btn");
