@@ -2460,3 +2460,83 @@ button.tablet-home-btn:active { background: var(--sky-300); transform: scale(0.8
 @media (max-width: 640px) {
   .footer-copy { flex-basis: auto; }
 }
+
+/* ===== Card pesan Via-nee ===== */
+.snap-card {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: min(360px, calc(100vw - 32px));
+  padding: 0.75rem;
+  background: var(--white);
+  border: var(--stroke);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 24px) scale(0.9);
+  transition: opacity 0.2s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), visibility 0s 0.35s;
+}
+
+.snap-card.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0) scale(1);
+  transition-delay: 0s;
+}
+
+.snap-card-img {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  object-position: top;
+  background: var(--white);
+  border: var(--stroke-sm);
+  border-radius: var(--radius-md);
+}
+
+.snap-card-body {
+  flex: 1;
+  min-width: 0;
+  padding-right: 1.4rem;
+}
+
+.snap-card-name {
+  display: inline-block;
+  padding: 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--white);
+  background: var(--crimson-500);
+  border-radius: var(--radius-pill);
+}
+
+.snap-card-body p {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.snap-card-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snap-card { transition: none; }
+}

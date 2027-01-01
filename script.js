@@ -322,36 +322,19 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* Easter egg: tombol bulat tablet memotret Via-nee */
-const SNAP_SECRETS = {
-  id: [
-    "Ehh, kenapa dipotretin terus nih? 😳",
-    "Udahan dong, hmmph😠",
-    "Hayoo, fotonya mau buat apa tuu? 👀",
-    "Belum siap woy! Ulang, ulang!😡",
-    "Memori HP kamu aman kan? 😏",
-    "Kalo udah puas motret, tonton Shorts-nya juga dong 🤗",
-    "Hmm… 🤭",
-    "Senyumku udah pegel nih, serius. 🫠",
-    "Oke, ini foto eksklusif. Jangan disebar, hehe 😁",
-  ],
-  en: [
-    "Ehh, why do you keep taking pictures of me? 😳",
-    "Stop it already, hmmph😠",
-    "Heyy, what are those photos for? 👀",
-    "I wasn't ready! Again, again!😡",
-    "Is your phone storage okay? 😏",
-    "Done snapping? Go watch the Shorts too 🤗",
-    "Hmm… 🤭",
-    "My face is getting sore from smiling, seriously. 🫠",
-    "Okay, this one's exclusive. Don't share it, hehe 😁",
-  ],
-};
-const SNAP_BAG_KEY = "azhynime_snap_bag";
+const SNAP_SECRETS = [
+  { img: 1, id: "Hayoo, fotonya mau buat apa tuu? 👀", en: "Heyy, what are those photos for? 👀" },
+  { img: 1, id: "Hmm… 🤭", en: "Hmm… 🤭" },
+  { img: 1, id: "Kalo udah puas motret, tonton Shorts-nya juga dong 🤗", en: "Done snapping? Go watch the Shorts too 🤗" },
+  { img: 2, id: "Memori HP kamu aman kan? 😏", en: "Is your phone storage okay? 😏" },
+  { img: 2, id: "Oke, ini foto eksklusif. Jangan disebar, hehe 😁", en: "Okay, this one's exclusive. Don't share it, hehe 😁" },
+];
+const SNAP_BAG_KEY = "azhynime_snap_bag_v2";
 let snapBag = { queue: [], last: -1 };
 
 /* Seperti kocok kartu: semua pesan muncul dulu, baru dikocok ulang */
 function nextSecretIndex() {
-  const total = SNAP_SECRETS.id.length;
+  const total = SNAP_SECRETS.length;
   try {
     const saved = JSON.parse(localStorage.getItem(SNAP_BAG_KEY));
     if (saved && Array.isArray(saved.queue)) snapBag = saved;
@@ -504,6 +487,31 @@ function initPaperPlane() {
   });
 }
 
+/* Card pesan Via-nee */
+let snapCardTimer = null;
+
+function showSnapCard(secret) {
+  let card = document.getElementById("snap-card");
+  if (!card) {
+    card = document.createElement("div");
+    card.id = "snap-card";
+    card.className = "snap-card";
+    card.innerHTML =
+      '<img class="snap-card-img" alt="" width="84" height="84">' +
+      '<div class="snap-card-body" role="status"><strong class="snap-card-name">Via-nee</strong><p></p></div>' +
+      '<button type="button" class="snap-card-close">✕</button>';
+    card.querySelector("button").addEventListener("click", () => card.classList.remove("is-shown"));
+    document.body.appendChild(card);
+    card.getBoundingClientRect(); // supaya animasi pertama ikut jalan
+  }
+  card.querySelector("img").src = `./asset/via-nee-small${secret.img}.webp`;
+  card.querySelector("p").textContent = secret[currentLang];
+  card.querySelector("button").setAttribute("aria-label", currentLang === "id" ? "Tutup" : "Close");
+  card.classList.add("is-shown");
+  clearTimeout(snapCardTimer);
+  snapCardTimer = setTimeout(() => card.classList.remove("is-shown"), 4000);
+}
+
 function initSnapshot() {
   const btn = document.getElementById("snap-btn");
   const img = document.getElementById("key-visual-img");
@@ -539,7 +547,7 @@ function initSnapshot() {
       busy = false;
     }, 1800);
 
-    if (count % 4 === 0) showToast(SNAP_SECRETS[currentLang][nextSecretIndex()]);
+    if (count % 4 === 0) showSnapCard(SNAP_SECRETS[nextSecretIndex()]);
   });
 }
 
