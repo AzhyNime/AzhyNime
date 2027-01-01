@@ -373,36 +373,83 @@ function nextSecretIndex() {
   return snapBag.last;
 }
 
-/* Easter egg: pesawat kertas di banner langit */
+/* Easter egg: 2 pesawat kertas terbang kanan ke kiri di belakang Via-nee */
 function initPaperPlane() {
   const art = document.getElementById("sky-art");
   if (!art) return;
-  let busy = false;
-  const fly = () => {
-    if (busy || !art.animate) return;
-    busy = true;
-    const { width, height } = art.getBoundingClientRect();
-    [0, 1, 2].forEach((i) => {
-      const plane = document.createElement("span");
-      plane.className = "paper-plane";
-      plane.innerHTML = '<svg viewBox="0 0 48 32" aria-hidden="true"><path d="M2 14 46 2 30 30 22 20Z" fill="#fff"/><path d="M22 20 46 2 14 17Z" fill="#cfe6ff"/></svg>';
-      art.appendChild(plane);
-      const y = height * (0.65 - i * 0.18);
-      const size = 1 - i * 0.22;
-      plane.animate(
-        [
-          { transform: `translate(-60px, ${y}px) scale(${size}) rotate(6deg)` },
-          { transform: `translate(${width * 0.5}px, ${y - height * 0.22}px) scale(${size}) rotate(-10deg)`, offset: 0.5 },
-          { transform: `translate(${width + 40}px, ${y - height * 0.3}px) scale(${size}) rotate(4deg)` },
-        ],
-        { duration: 1600, delay: i * 220, easing: "ease-in-out", fill: "both" }
-      );
-    });
-    setTimeout(() => {
-      art.querySelectorAll(".paper-plane").forEach((p) => p.remove());
-      busy = false;
-    }, 2100);
+  const NS = "http://www.w3.org/2000/svg";
+  const make = (tag, attrs) => {
+    const el = document.createElementNS(NS, tag);
+    Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
+    return el;
   };
+  let busy = false;
+
+  const fly = () => {
+    if (busy) return;
+    busy = true;
+    const { width: w, height: h } = art.getBoundingClientRect();
+    const svg = make("svg", { class: "sky-flight", viewBox: `0 0 ${w} ${h}`, "aria-hidden": "true" });
+    art.insertBefore(svg, art.querySelector(".sky-character"));
+
+    // y: ketinggian awal, tengah, akhir (bagian dari tinggi banner)
+    const planes = [
+      { y: [0.34, 0.06, 0.2], size: 1, delay: 0 },
+      { y: [0.62, 0.34, 0.42], size: 0.7, delay: 350 },
+    ].map((cfg) => {
+      const trail = make("polyline", { class: "sky-trail" });
+      const plane = make("g", { visibility: "hidden" });
+      plane.append(
+        make("path", { d: "M46 16 2 2 16 30 24 20Z", fill: "#fff" }),
+        make("path", { d: "M24 20 2 2 32 18Z", fill: "#cfe6ff" })
+      );
+      svg.append(trail, plane);
+      return { ...cfg, trail, plane, points: [] };
+    });
+
+    // Lintasan lengkung (kurva Bezier kuadratik) dari kanan ke kiri
+    const pointAt = (p, t) => {
+      const u = 1 - t;
+      const xs = [w + 40, w * 0.5, -60];
+      const ys = p.y.map((v) => v * h);
+      return {
+        x: u * u * xs[0] + 2 * u * t * xs[1] + t * t * xs[2],
+        y: u * u * ys[0] + 2 * u * t * ys[1] + t * t * ys[2],
+      };
+    };
+
+    const DURATION = 2000;
+    const start = performance.now();
+    const frame = (now) => {
+      let running = false;
+      planes.forEach((p) => {
+        const t = Math.min(1, (now - start - p.delay) / DURATION);
+        if (t < 1) running = true;
+        if (t < 0) return;
+        const pos = pointAt(p, t);
+        const next = pointAt(p, t + 0.01);
+        const angle = (Math.atan2(next.y - pos.y, next.x - pos.x) * 180) / Math.PI - 214;
+        p.plane.setAttribute("visibility", "visible");
+        p.plane.setAttribute(
+          "transform",
+          `translate(${pos.x} ${pos.y}) rotate(${angle}) scale(${p.size}) translate(-24 -17)`
+        );
+        p.points.push(`${pos.x.toFixed(1)},${pos.y.toFixed(1)}`);
+        p.trail.setAttribute("points", p.points.join(" "));
+      });
+      if (running) {
+        requestAnimationFrame(frame);
+        return;
+      }
+      svg.classList.add("is-fading");
+      setTimeout(() => {
+        svg.remove();
+        busy = false;
+      }, 900);
+    };
+    requestAnimationFrame(frame);
+  };
+
   art.addEventListener("click", fly);
   art.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
